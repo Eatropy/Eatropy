@@ -316,13 +316,33 @@ article.content .diagram .caption {
   text-align: left;
 }
 
+/* 補足:色付きの箱ではなく、上下の細い線と左の小さな見出しだけで区切る */
 article.content .callout {
-  background: var(--color-bg-alt);
-  border-left: 2px solid var(--color-ink);
-  padding: 16px 20px;
-  font-size: 0.94rem;
+  position: relative;
+  margin: 2em 0;
+  padding: 14px 0 16px 92px;
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.93rem;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+article.content .callout::before {
+  content: "Note";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  font-family: var(--font-latin);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--color-ink-soft);
-  margin: 1.6em 0;
+}
+
+@media (max-width: 639px) {
+  article.content .callout { padding-left: 0; }
+  article.content .callout::before { position: static; display: block; margin-bottom: 4px; }
 }
 
 article.content blockquote {
@@ -644,12 +664,11 @@ article.content .refs li { margin: 0.3em 0; }
 .recipe-steps li { margin: 4px 0; }
 
 .recipe-physics {
-  margin-top: 18px;
-  border-left: 2px solid var(--color-ink);
-  background: var(--color-bg-alt);
-  padding: 12px 16px;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-rule);
   font-size: 0.88rem;
-  color: var(--color-ink-soft);
+  color: var(--color-ink);
 }
 
 .recipe-physics .label {
