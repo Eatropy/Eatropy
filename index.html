@@ -20,7 +20,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Shippori+Mincho:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script defer src="js/recipes.js"></script>
 <script defer src="js/kitchen.js"></script>
@@ -32,8 +32,10 @@
     <div>
       <div class="logo">Eatr<em>o</em>py</div>
     </div>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
+    <nav class="site-nav" aria-label="サイト内">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="index.html#kitchen">Kitchen</a>
+      <a href="index.html#latest">Latest</a>
       <a href="about.html">About</a>
     </nav>
   </div>
@@ -84,28 +86,40 @@
   </div>
 </section>
 
-<section class="posts">
+<section class="posts" id="latest">
   <div class="wrap">
     <h2>Latest</h2>
 
     <div class="post-list">
       <a class="post-entry" href="posts/egg-thermal-shock.html">
-        <div class="meta">2026.11.16</div>
+        <div class="sp-head"><span>No. 003</span><span>Field : Thermal Expansion</span></div>
         <h3>卵の急冷と殻剥がしの物理</h3>
-        <p>茹でたては剥きにくいのに、氷水に放り込むとつるんと剥けるのはなぜか。冷える速さと縮む量、二つの「差」で読み解きます。</p>
-        <span class="read-more">記事を読む →</span>
+        <div class="sp-figure" aria-hidden="true"><svg viewBox="0 0 160 130"><ellipse cx="80" cy="68" rx="36" ry="47" stroke-width="1.4"/><ellipse cx="80" cy="71" rx="30" ry="40" stroke-dasharray="2 3"/><ellipse cx="80" cy="27" rx="11" ry="3.2"/><path d="M80 58v-6M64 70l-5 0M96 70l5 0"/></svg></div>
+        <div class="sp-foot">
+          <div class="meta">Date : 2026.11.16</div>
+          <p>茹でたては剥きにくいのに、氷水に放り込むとつるんと剥けるのはなぜか。冷える速さと縮む量、二つの「差」で読み解きます。</p>
+          <span class="read-more">記事を読む →</span>
+        </div>
       </a>
       <a class="post-entry" href="posts/cucumber-osmosis.html">
-        <div class="meta">2026.10.22</div>
+        <div class="sp-head"><span>No. 002</span><span>Field : Osmotic Pressure</span></div>
         <h3>キュウリの塩もみと浸透圧</h3>
-        <p>なぜキュウリに塩を振ると水が出るのか。半透膜を挟んだ濃度差がつくる浸透圧の物理で、下ごしらえの「あるある」を読み解きます。</p>
-        <span class="read-more">記事を読む →</span>
+        <div class="sp-figure" aria-hidden="true"><svg viewBox="0 0 160 130"><circle cx="80" cy="65" r="48" stroke-width="1.4"/><circle cx="80" cy="65" r="41"/><g transform="translate(80 65)"><ellipse cx="0" cy="-15" rx="7" ry="13"/><ellipse cx="0" cy="-15" rx="7" ry="13" transform="rotate(120)"/><ellipse cx="0" cy="-15" rx="7" ry="13" transform="rotate(240)"/></g><g stroke-width="1.2"><rect x="126" y="22" width="3" height="3"/><rect x="134" y="34" width="3" height="3"/><rect x="24" y="100" width="3" height="3"/><rect x="31" y="112" width="3" height="3"/><rect x="132" y="104" width="3" height="3"/></g></svg></div>
+        <div class="sp-foot">
+          <div class="meta">Date : 2026.10.22</div>
+          <p>なぜキュウリに塩を振ると水が出るのか。半透膜を挟んだ濃度差がつくる浸透圧の物理で、下ごしらえの「あるある」を読み解きます。</p>
+          <span class="read-more">記事を読む →</span>
+        </div>
       </a>
       <a class="post-entry" href="posts/sous-vide-heat.html">
-        <div class="meta">2026.10.19</div>
+        <div class="sp-head"><span>No. 001</span><span>Field : Heat Transfer</span></div>
         <h3>低温調理と熱伝導方程式</h3>
-        <p>なぜ低温調理は失敗しにくいのか。フーリエの熱伝導方程式で、肉の中心温度の上がり方を追いかけます。</p>
-        <span class="read-more">記事を読む →</span>
+        <div class="sp-figure" aria-hidden="true"><svg viewBox="0 0 160 130"><path d="M14 30c11-6 22 6 33 0s22 6 33 0 22 6 33 0 22 6 33 0M14 104c11-6 22 6 33 0s22 6 33 0 22 6 33 0 22 6 33 0"/><rect x="26" y="46" width="108" height="40" rx="8" stroke-width="1.4"/><path d="M30 52C55 52 62 78 80 78S105 52 130 52" stroke-dasharray="2 3"/></svg></div>
+        <div class="sp-foot">
+          <div class="meta">Date : 2026.10.19</div>
+          <p>なぜ低温調理は失敗しにくいのか。フーリエの熱伝導方程式で、肉の中心温度の上がり方を追いかけます。</p>
+          <span class="read-more">記事を読む →</span>
+        </div>
       </a>
     </div>
 
