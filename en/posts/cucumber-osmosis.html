@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salting Cucumbers and Osmotic Pressure — Eatropy</title>
+<meta name="description" content="Why does salt draw water out of a cucumber? We derive osmotic pressure by counting arrangements and using entropy, then estimate how long salting takes.">
+<link rel="canonical" href="https://eatropy.github.io/Eatropy/en/posts/cucumber-osmosis.html">
+<link rel="alternate" hreflang="ja" href="https://eatropy.github.io/Eatropy/posts/cucumber-osmosis.html">
+<link rel="alternate" hreflang="en" href="https://eatropy.github.io/Eatropy/en/posts/cucumber-osmosis.html">
+<link rel="alternate" hreflang="x-default" href="https://eatropy.github.io/Eatropy/posts/cucumber-osmosis.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eatropy.github.io/Eatropy/en/posts/cucumber-osmosis.html">
+<meta property="og:site_name" content="Eatropy">
+<meta property="og:title" content="Salting Cucumbers and Osmotic Pressure — Eatropy">
+<meta property="og:description" content="Why does salt draw water out of a cucumber? We derive osmotic pressure by counting arrangements and using entropy, then estimate how long salting takes.">
+<meta property="og:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salting Cucumbers and Osmotic Pressure — Eatropy">
+<meta name="twitter:description" content="Why does salt draw water out of a cucumber? We derive osmotic pressure by counting arrangements and using entropy, then estimate how long salting takes.">
+<meta name="twitter:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Shippori+Mincho:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <div class="logo"><a href="../index.html" style="color:inherit">Eatr<em>o</em>py</a></div>
+    </div>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#kitchen">Kitchen</a>
+      <a href="../index.html#latest">Latest</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="lang-switch"><a href="cucumber-osmosis.html" lang="en" hreflang="en" aria-current="true">EN</a> / <a href="../../posts/cucumber-osmosis.html" lang="ja" hreflang="ja">JA</a></div>
+  </div>
+</header>
+
+<section class="article-header">
+  <div class="wrap narrow">
+    <div class="meta">Osmotic Pressure · 2026.10.22</div>
+    <h1>Salting Cucumbers and Osmotic Pressure</h1>
+    <p class="subtitle">The semipermeable membranes and concentration gradients behind a familiar kitchen step.</p>
+  </div>
+</section>
+
+<article class="content">
+  <div class="wrap narrow">
+
+    <p>Slice a cucumber thin, sprinkle it with salt, and wait a few minutes: beads of water appear on the surface. It's a standard step before dressing a salad or making a quick pickle. It looks like the salt is squeezing water out, but what is really happening is water moving across cell membranes, which is called osmosis.</p>
+
+    <h2>The cell membrane is semipermeable</h2>
+    <p>The membranes around cucumber cells let water molecules through fairly easily, but block most dissolved molecules (solutes) such as sugars and ions. A membrane like this is called semipermeable. Water passes, dissolved things mostly don't. Everything in this post starts from that.</p>
+
+    <div class="callout">
+      Osmotic pressure \(\pi = c\,RT\) (van 't Hoff's law)<br>\(c\) is the difference in solute concentration across the membrane (mol/m³), \(R\) the gas constant, and \(T\) the absolute temperature. Osmotic pressure measures, as a pressure, how strongly the concentrated side pulls water in. The bigger the difference, the bigger it is.
+    </div>
+
+    <h2>Salt creates the concentration difference</h2>
+    <p>The inside of a cucumber cell is a fairly dilute solution, close to plain water. Sprinkling salt on the cut surface makes the concentration there jump, creating a large difference between the inside and outside of the cells. Since the membrane lets water through, water moves from the dilute side to the concentrated side, that is, out of the cells, to even out the difference. That is where the water on the surface comes from.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="50" y="30" width="220" height="190" rx="6" fill="none" style="stroke:var(--color-ink-soft)" stroke-width="2"/>
+        <rect x="330" y="30" width="220" height="190" rx="6" style="fill:var(--color-bg-alt); stroke:var(--color-ink-soft)" stroke-width="2"/>
+
+        <text x="160" y="50" font-size="13" text-anchor="middle" style="fill:var(--color-ink-soft)">Inside cell (dilute)</text>
+        <text x="440" y="50" font-size="13" text-anchor="middle" style="fill:var(--color-ink-soft)">Salted surface (concentrated)</text>
+
+        <g style="fill:var(--color-accent-soft)">
+          <circle cx="100" cy="110" r="4"/>
+          <circle cx="170" cy="150" r="4"/>
+          <circle cx="130" cy="185" r="4"/>
+          <circle cx="220" cy="100" r="4"/>
+        </g>
+
+        <g style="fill:var(--color-accent)">
+          <circle cx="360" cy="80" r="4"/>
+          <circle cx="390" cy="110" r="4"/>
+          <circle cx="420" cy="75" r="4"/>
+          <circle cx="450" cy="100" r="4"/>
+          <circle cx="480" cy="80" r="4"/>
+          <circle cx="510" cy="110" r="4"/>
+          <circle cx="370" cy="140" r="4"/>
+          <circle cx="410" cy="150" r="4"/>
+          <circle cx="450" cy="140" r="4"/>
+          <circle cx="490" cy="150" r="4"/>
+          <circle cx="360" cy="180" r="4"/>
+          <circle cx="400" cy="195" r="4"/>
+          <circle cx="440" cy="185" r="4"/>
+          <circle cx="480" cy="195" r="4"/>
+        </g>
+
+        <line x1="300" y1="14" x2="300" y2="236" style="stroke:var(--color-ink)" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <text x="300" y="10" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">Semipermeable membrane</text>
+
+        <g style="stroke:var(--color-ink)" stroke-width="2.5">
+          <line x1="275" y1="90" x2="318" y2="90"/>
+          <line x1="275" y1="140" x2="318" y2="140"/>
+          <line x1="275" y1="190" x2="318" y2="190"/>
+        </g>
+        <g style="fill:var(--color-ink)">
+          <polygon points="318,84 330,90 318,96"/>
+          <polygon points="318,134 330,140 318,146"/>
+          <polygon points="318,184 330,190 318,196"/>
+        </g>
+        <text x="297" y="70" font-size="11" text-anchor="middle" style="fill:var(--color-ink-soft)">H₂O</text>
+
+        <circle cx="304" cy="160" r="4.5" style="fill:var(--color-accent)"/>
+        <g style="stroke:var(--color-bg-alt)" stroke-width="1.5">
+          <line x1="300" y1="156" x2="308" y2="164"/>
+          <line x1="308" y1="156" x2="300" y2="164"/>
+        </g>
+      </svg>
+      <div class="caption">Across a semipermeable membrane, water moves from the dilute side (inside the cell) to the concentrated side (the salted surface). The solute can't cross.</div>
+    </div>
+
+    <h2>Why it makes sense in the kitchen</h2>
+    <p>Cooks use this to get rid of water so the flavor doesn't end up diluted. Salted cucumbers, pickles and vinegared salads all draw out extra water first, so the seasoning added afterward isn't watered down. Soaking limp vegetables in plain water makes them crisp again for the same reason in reverse: with plain water outside, water flows back into the cells.</p>
+
+    <p>So far I've taken for granted that water moves from dilute to concentrated. Why does it, and where does \(\pi = cRT\) come from? Let's work it out with first-year thermodynamics.</p>
+
+    <section class="derivation">
+      <div class="label">Derivation</div>
+      <h2>A physicist's view</h2>
+      <p class="lead">We'll use the ideal gas law, logarithms, and Boltzmann's formula \(S = k_B \ln W\). The key idea is that <strong>the particles dissolved in a dilute solution can be treated just like the molecules of an ideal gas</strong>.</p>
+
+      <h3>Step 1 Dissolved particles move around like a gas</h3>
+      <p>Salt ions and sugar molecules in water wander around at random, jostled by water molecules. If the solution is dilute enough, solute particles rarely meet, so their effect on each other is negligible. In that respect they are just like the molecules of an ideal gas in a container. The main difference is that the space around them is filled with water instead of vacuum.</p>
+      <p>Here is an intuitive picture. Water can pass through the membrane, so it doesn't push on it. The solute particles can't pass, so they hit the membrane and bounce back. From the membrane's point of view, only the solute particles are pushing on it, like gas molecules hitting a wall. The next step turns this picture into an equation using entropy.</p>
+
+      <h3>Step 2 Count the arrangements to get the entropy</h3>
+      <p>Entropy is set by \(W\), the number of ways the particles can be arranged. Divide the solution's volume \(V\) into small cells the size of one molecule, \(v\), so there are \(V/v\) cells. If the solute is sparse, each of the \(N\) solute particles can go into any of the \(V/v\) cells, so</p>
+      $$W \propto \left(\frac{V}{v}\right)^{N}$$
+      <p>(Strictly, swapping identical particles doesn't give a new arrangement, so we should divide by \(N!\). That doesn't depend on \(V\), and the \(V\) dependence is all we need here.) Putting this into Boltzmann's formula \(S = k_B \ln W\),</p>
+      $$S = N k_B \ln V + (\,\text{terms independent of } V\,)$$
+      <p>In moles, \(N k_B = nR\), so \(S = nR\ln V + \text{const}\). This has the same form as the entropy of an ideal gas: the larger the volume, the larger the entropy.</p>
+
+      <div class="callout">
+        Put another way, particles have more possible arrangements when they're spread over a larger space. When water flows into the concentrated side, the volume \(V\) the solute can roam in grows, and the entropy goes up. <strong>Osmosis is driven by this increase in entropy</strong>.
+      </div>
+
+      <h3>Step 3 Treat the membrane as a piston to find the osmotic pressure</h3>
+      <p>How strong is this tendency to spread out? Think of the semipermeable membrane as a movable piston, and let the solution's volume grow slightly from \(V\) to \(V + dV\) (pure water crosses the membrane into the solution side by \(dV\)).</p>
+      <p>Differentiating the result of Step 2 with respect to \(V\), the solute's entropy increases by</p>
+      $$dS = nR\,\frac{dV}{V}$$
+      <p>If interactions between solute particles can be ignored, the solute's energy doesn't change with volume. At constant temperature \(T\), the most work that can be extracted is then \(T\,dS\) (the same reasoning as an ideal gas expanding at constant temperature and doing work). Pushing the membrane out by \(dV\) against a pressure \(\pi\) takes work \(\pi\,dV\). At equilibrium the two are equal, so</p>
+      $$\pi\,dV = T\,dS = nRT\,\frac{dV}{V}$$
+      <p>Cancelling \(dV\),</p>
+      $$\boxed{\;\pi = \frac{n}{V}\,RT = c\,RT\;}$$
+      <p>This is van 't Hoff's law. It has the same form as the ideal gas law \(pV = nRT\) because it's derived in exactly the same way.</p>
+      <p>The more standard derivation uses the chemical potential, which comes up in second- or third-year thermodynamics and physical chemistry. It gives the same \(\pi = cRT\) in the dilute limit.</p>
+
+      <h3>Step 4 Salt counts double: it's the number of particles</h3>
+      <p>What mattered in this derivation was only the <strong>number of solute particles</strong>. Their type and size never came up. Table salt, NaCl, splits into two ions in water, Na⁺ and Cl⁻, so 1 mol of salt acts like 2 mol of particles. We write</p>
+      $$\pi = i\,c\,RT,\qquad i \approx 2\ (\text{for NaCl})$$
+      <p>where \(i\) is the van 't Hoff factor. In practice the ions attract each other a little, so it comes out slightly below 2. For the same number of moles, salt produces about twice the osmotic pressure of sugar.</p>
+      <p>In the kitchen we measure by weight, so compare per gram. One gram of salt (58.4 g/mol) splits into \(2 \times 1/58.4 \approx 0.034\) mol of particles. One gram of sugar (sucrose, 342 g/mol) gives \(1/342 \approx 0.003\) mol. Gram for gram, salt puts <strong>about 12 times</strong> as many particles into solution as sugar. That's why a little salt is enough to draw out water.</p>
+
+      <h3>Step 5 Put in some numbers</h3>
+      <p>Take room temperature \(T = 298\) K (25°C) and \(R = 8.31\) J/(mol·K). Don't forget to convert mol/L to mol/m³ (1 mol/L = 1000 mol/m³).</p>
+      <ul>
+        <li><strong>Inside a vegetable cell</strong>: taking a dissolved-particle concentration of about 0.3 mol/L,
+          $$\pi = 300 \times 8.31 \times 298 \approx 7.4\times10^{5}\ \text{Pa} \approx 0.74\ \text{MPa}$$
+          That's about 7 atmospheres, roughly three times the pressure in a car tire (about 0.25 MPa).</li>
+        <li><strong>2% brine</strong> (about 0.34 mol/L, \(i = 2\)):
+          $$\pi = 2 \times 340 \times 8.31 \times 298 \approx 1.7\ \text{MPa}$$
+          Already higher than inside the cells.</li>
+        <li><strong>Nearly saturated brine</strong> (about 5.4 mol/L): plugging straight into the formula gives about 27 MPa. At this concentration, though, the assumption that particles don't affect each other breaks down. Estimating from measured data (the air above saturated brine sits at about 75% relative humidity), the real osmotic pressure is even higher, around 40 MPa.</li>
+      </ul>
+      <p>When you salt a cucumber directly, the salt dissolves in the thin film of water on the surface and forms a nearly saturated brine. The difference from the inside of the cells (about 0.7 MPa) is a factor of several tens.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+          <line x1="100" y1="150" x2="540" y2="150" style="stroke:var(--color-line)" stroke-width="2"/>
+          <g style="stroke:var(--color-line)" stroke-width="2">
+            <line x1="100" y1="144" x2="100" y2="156"/>
+            <line x1="246.7" y1="144" x2="246.7" y2="156"/>
+            <line x1="393.3" y1="144" x2="393.3" y2="156"/>
+            <line x1="540" y1="144" x2="540" y2="156"/>
+          </g>
+          <g font-size="11" text-anchor="middle" style="fill:var(--color-ink-soft)">
+            <text x="100" y="172">0.1</text>
+            <text x="246.7" y="172">1</text>
+            <text x="393.3" y="172">10</text>
+            <text x="540" y="172">100 MPa</text>
+          </g>
+
+          <line x1="227.5" y1="150" x2="227.5" y2="112" style="stroke:var(--color-ink-soft)" stroke-width="1"/>
+          <circle cx="227.5" cy="150" r="6" style="fill:var(--color-accent-soft)"/>
+          <text x="227.5" y="104" font-size="12" text-anchor="middle" style="fill:var(--color-ink)">Cell contents</text>
+          <text x="227.5" y="89" font-size="11" text-anchor="middle" style="fill:var(--color-ink-soft)">0.74 MPa</text>
+
+          <line x1="280.5" y1="150" x2="280.5" y2="62" style="stroke:var(--color-ink-soft)" stroke-width="1"/>
+          <circle cx="280.5" cy="150" r="6" style="fill:var(--color-accent)" opacity="0.7"/>
+          <text x="280.5" y="54" font-size="12" text-anchor="middle" style="fill:var(--color-ink)">2% brine</text>
+          <text x="280.5" y="39" font-size="11" text-anchor="middle" style="fill:var(--color-ink-soft)">1.7 MPa</text>
+
+          <line x1="456.5" y1="150" x2="456.5" y2="112" style="stroke:var(--color-ink-soft)" stroke-width="1"/>
+          <circle cx="456.5" cy="150" r="6" style="fill:var(--color-accent)"/>
+          <text x="456.5" y="104" font-size="12" text-anchor="middle" style="fill:var(--color-ink)">Saturated brine (ideal)</text>
+          <text x="456.5" y="89" font-size="11" text-anchor="middle" style="fill:var(--color-ink-soft)">≈ 27 MPa</text>
+        </svg>
+        <div class="caption">Osmotic pressures compared (25°C, π = icRT). Each tick is ten times the previous one (log scale). The saturated brine value assumes an ideal solution; the real value is about 40 MPa.</div>
+      </div>
+
+      <h3>Step 6 Wilting and crisping: cell walls and turgor</h3>
+      <p>Plant cells have a tough <strong>cell wall</strong> outside the membrane. A fresh cucumber cell has taken up plenty of water and pushes outward on its wall. This pressure is called <strong>turgor</strong>. In plain water, water stops flowing in once the turgor balances the osmotic pressure of the cell contents (about 0.7 MPa). The crunch of a cucumber comes from these cells, held taut at several atmospheres, breaking as you bite.</p>
+      <p>Salt makes the osmotic pressure outside larger, so water flows out. The turgor drops, the cells shrink, and the cucumber goes limp. Put a wilted vegetable in plain water, where the outside osmotic pressure is close to zero, and water flows back in until the turgor recovers. That's why it crisps up again.</p>
+
+      <h3>Step 7 How long should you wait? Diffusion time</h3>
+      <p>Lastly, an estimate of how long this takes. It takes time for the effect of the brine on the surface to reach the inside of the cucumber. For diffusion, where particles spread by random motion, the distance \(\ell\) they spread in time \(t\) is roughly</p>
+      $$\ell \sim \sqrt{D\,t}\qquad\Longleftrightarrow\qquad t \sim \frac{\ell^2}{D}$$
+      <p>\(D\) is the diffusion coefficient (m²/s), which says how easily particles spread. For salt in water it's about \(1.5\times10^{-9}\) m²/s. This is the same form as "cooking time grows with the square of the thickness" from the <a href="sous-vide-heat.html">sous vide post</a>: spreading heat and spreading particles obey equations of the same form.</p>
+
+      <div class="table-wrap">
+        <table class="data">
+          <tr><th>Cut</th><th>Depth ℓ</th><th>Rough time ℓ²/D</th></tr>
+          <tr><td>Thin slices (1 mm, from both sides)</td><td>0.5 mm</td><td>~3 min</td></tr>
+          <tr><td>Thicker slices (3 mm)</td><td>1.5 mm</td><td>~25 min</td></tr>
+          <tr><td>Whole cucumber (1.5 cm radius)</td><td>15 mm</td><td>~2 days</td></tr>
+        </table>
+      </div>
+      <p>The order of magnitude matches kitchen experience: a few minutes for thinly sliced cucumber, overnight to a few days for whole pickles. Inside a real vegetable, diffusion is a bit slower and the rate at which water crosses cell membranes also matters, so treat these as rough figures. Three times the thickness means nine times the time, so if you want the water out fast, slicing thinner works much better than adding more salt.</p>
+    </section>
+
+    <p>The water that comes out of salted cucumbers is the result of a change in the direction that evens out the concentration difference, that is, the direction in which entropy increases. Entropy, which gives Eatropy its name, is easy to see in the kitchen here.</p>
+
+    <h3>References</h3>
+    <ul class="refs">
+      <li>P. Atkins, J. de Paula, <em>Atkins' Physical Chemistry</em>, Oxford University Press (osmotic pressure and chemical potential)</li>
+      <li>L. Taiz, E. Zeiger et al., <em>Plant Physiology and Development</em>, Sinauer (water potential and turgor in plant cells)</li>
+    </ul>
+
+    <a class="back-link" href="../index.html">&larr; Back to Home</a>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Eatropy</span>
+  </div>
+</footer>
+
+</body>
+</html>

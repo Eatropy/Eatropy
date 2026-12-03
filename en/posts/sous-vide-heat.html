@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous Vide and the Heat Equation — Eatropy</title>
+<meta name="description" content="Why is sous vide so hard to get wrong? Starting from Fourier's law, we build the heat equation and work out how the core temperature rises and why cooking time grows with the square of the thickness.">
+<link rel="canonical" href="https://eatropy.github.io/Eatropy/en/posts/sous-vide-heat.html">
+<link rel="alternate" hreflang="ja" href="https://eatropy.github.io/Eatropy/posts/sous-vide-heat.html">
+<link rel="alternate" hreflang="en" href="https://eatropy.github.io/Eatropy/en/posts/sous-vide-heat.html">
+<link rel="alternate" hreflang="x-default" href="https://eatropy.github.io/Eatropy/posts/sous-vide-heat.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eatropy.github.io/Eatropy/en/posts/sous-vide-heat.html">
+<meta property="og:site_name" content="Eatropy">
+<meta property="og:title" content="Sous Vide and the Heat Equation — Eatropy">
+<meta property="og:description" content="Why is sous vide so hard to get wrong? Starting from Fourier's law, we build the heat equation and work out how the core temperature rises and why cooking time grows with the square of the thickness.">
+<meta property="og:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sous Vide and the Heat Equation — Eatropy">
+<meta name="twitter:description" content="Why is sous vide so hard to get wrong? Starting from Fourier's law, we build the heat equation and work out how the core temperature rises and why cooking time grows with the square of the thickness.">
+<meta name="twitter:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Shippori+Mincho:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <div class="logo"><a href="../index.html" style="color:inherit">Eatr<em>o</em>py</a></div>
+    </div>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#kitchen">Kitchen</a>
+      <a href="../index.html#latest">Latest</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="lang-switch"><a href="sous-vide-heat.html" lang="en" hreflang="en" aria-current="true">EN</a> / <a href="../../posts/sous-vide-heat.html" lang="ja" hreflang="ja">JA</a></div>
+  </div>
+</header>
+
+<section class="article-header">
+  <div class="wrap narrow">
+    <div class="meta">Heat Transfer · 2026.10.19</div>
+    <h1>Sous Vide and the Heat Equation</h1>
+    <p class="subtitle">Why is sous vide so hard to get wrong?</p>
+  </div>
+</section>
+
+<article class="content">
+  <div class="wrap narrow">
+
+    <p>With a sous vide cooker, you can leave a piece of meat in a 63°C water bath for about an hour and it comes out moist and tender. People say sous vide is harder to mess up than a frying pan. That has less to do with skill than with how heat moves into the meat.</p>
+
+    <h2>The core temperature creeps up to the water temperature</h2>
+    <p>Once the meat goes into the bath, its core temperature \(T(t)\) rises quickly at first, then more and more slowly as it approaches the water temperature \(T_{\text{env}}\) (env for environment). Roughly, it follows</p>
+
+    <div class="callout">
+      \(T(t) = T_{\text{env}} - (T_{\text{env}} - T_0)\,e^{-t/\tau}\)<br>
+      \(T_0\) is the temperature of the meat when it goes in. \(\tau\) (tau) is the time constant: the time it takes for the temperature gap to shrink to about a third (exactly \(1/e\)). It depends on the thickness of the meat and what it is made of. Given enough time, the core gets as close to \(T_{\text{env}}\) as you like, but never goes above it.
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="220" x2="560" y2="220" style="stroke:var(--color-line)" stroke-width="2"/>
+        <line x1="60" y1="20" x2="60" y2="220" style="stroke:var(--color-line)" stroke-width="2"/>
+
+        <line x1="60" y1="97" x2="560" y2="97" style="stroke:var(--color-ink-soft)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="420" y="90" font-size="13" style="fill:var(--color-ink-soft)">Target 63°C (T<tspan baseline-shift="sub" font-size="9">env</tspan>)</text>
+
+        <path d="M60,220 C100,150 130,55 165,30 C230,18 320,24 400,20 C470,24 520,18 560,24" fill="none" style="stroke:var(--color-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <path d="M60,220 C150,212 220,150 300,112 C370,100 450,97 560,96" fill="none" style="stroke:var(--color-accent)" stroke-width="3" stroke-linecap="round"/>
+
+        <rect x="340" y="138" width="214" height="54" rx="4" style="fill:var(--color-bg-alt)"/>
+        <line x1="352" y1="157" x2="378" y2="157" style="stroke:var(--color-accent)" stroke-width="3"/>
+        <text x="384" y="161" font-size="12" style="fill:var(--color-ink)">Sous vide (core temperature)</text>
+        <line x1="352" y1="177" x2="378" y2="177" style="stroke:var(--color-ink-soft)" stroke-width="3" stroke-dasharray="2 5"/>
+        <text x="384" y="181" font-size="12" style="fill:var(--color-ink)">Pan-seared meat (surface)</text>
+
+        <text x="500" y="240" font-size="12" style="fill:var(--color-ink-soft)">time t</text>
+        <text x="18" y="24" font-size="12" style="fill:var(--color-ink-soft)">Temp.</text>
+      </svg>
+      <div class="caption">With sous vide, the core temperature levels off at T<sub>env</sub>. In a pan, the surface of the meat shoots far past the target (schematic).</div>
+    </div>
+
+    <h2>It can't overshoot, so it's hard to overcook</h2>
+    <p>In a pan or over a flame, the surface of the meat goes well above 100°C while the center may still be raw. Because the heat source is much hotter than the temperature you actually want, taking the meat off a little late changes the result.</p>
+    <p>With sous vide, you set the water to the final temperature itself: around 55°C for medium-rare beef, while the 63°C used in this post is a common choice for chicken breast and pork. The core never goes above \(T_{\text{env}}\), so leaving the meat in a bit longer makes almost no difference.</p>
+
+    <p>So far I've only stated the result. Where does the exponential come from, and what sets \(\tau\)? Below, I build the equation with first-year university calculus.</p>
+
+    <section class="derivation">
+      <div class="label">Derivation</div>
+      <h2>A physicist's view</h2>
+      <p class="lead">You'll need partial derivatives, a first-order Taylor expansion, and exponentials and logs. Every step is written out, so it helps to follow along with pen and paper.</p>
+
+      <h3>Step 1 Heat flows from hot to cold: Fourier's law</h3>
+      <p>Start with the empirical rule for how heat flows. To keep things simple, only consider heat flowing through the thickness of the meat (the \(x\) direction). The amount of heat crossing 1 m² per second is the heat flux \(q\) (W/m²), and it is proportional to the temperature gradient.</p>
+      $$q = -k\,\frac{\partial T}{\partial x}$$
+      <p>This is Fourier's law. \(k\) is the thermal conductivity (W/(m·K)), about 0.5 W/(m·K) for meat. The minus sign says heat flows toward lower temperature: if \(\partial T/\partial x &gt; 0\) (hotter to the right), then \(q &lt; 0\) and heat flows to the left.</p>
+      <p>The symbol \(\partial\) means a partial derivative: differentiate with respect to \(x\) while holding the time \(t\) fixed.</p>
+
+      <h3>Step 2 Count the energy in and out of a thin slice</h3>
+      <p>Take a thin slice of the meat between \(x\) and \(x+\Delta x\), with thickness \(\Delta x\) and cross-section \(A\). How much its temperature rises in a time \(\Delta t\) is set by the heat coming in from the left minus the heat leaving on the right.</p>
+      $$\underbrace{\rho c\,A\,\Delta x}_{\text{heat capacity}}\;\Delta T = \Big[\,q(x) - q(x+\Delta x)\,\Big]\,A\,\Delta t$$
+      <p>The left side is the heat needed to raise the slice by \(\Delta T\), where \(\rho\) is the density (kg/m³) and \(c\) the specific heat (J/(kg·K)). Since \(\rho A \Delta x\) is the mass of the slice, this is the familiar \(Q = mc\Delta T\). The right side is heat in minus heat out.</p>
+      <p>Approximate \(q(x+\Delta x)\) with a first-order Taylor expansion:</p>
+      $$q(x+\Delta x) \approx q(x) + \frac{\partial q}{\partial x}\,\Delta x$$
+      <p>The right side becomes \(-\dfrac{\partial q}{\partial x}\,\Delta x\,A\,\Delta t\). Divide both sides by \(A\,\Delta x\,\Delta t\) and let \(\Delta t \to 0\):</p>
+      $$\rho c\,\frac{\partial T}{\partial t} = -\frac{\partial q}{\partial x}$$
+      <p>Substituting Fourier's law \(q = -k\,\partial T/\partial x\) from Step 1 gives</p>
+      $$\boxed{\;\frac{\partial T}{\partial t} = \alpha\,\frac{\partial^2 T}{\partial x^2}\;},\qquad \alpha = \frac{k}{\rho c}$$
+      <p>This is the <strong>heat equation</strong> (or diffusion equation). \(\alpha\) is the thermal diffusivity, which says how fast heat spreads. For meat, with \(k \approx 0.48\) W/(m·K), \(\rho \approx 1050\) kg/m³ and \(c \approx 3300\) J/(kg·K),</p>
+      $$\alpha = \frac{0.48}{1050 \times 3300} \approx 1.4 \times 10^{-7}\ \text{m}^2/\text{s}$$
+
+      <div class="callout">
+        How to read it: \(\partial^2 T/\partial x^2\) is the curvature of the temperature profile. Where the profile curves upward (a cold dip), \(\partial^2 T/\partial x^2 &gt; 0\) and the temperature rises. Where it curves downward (a hot bump), it falls. In other words, <strong>conduction smooths out bumps in temperature</strong>.
+      </div>
+
+      <h3>Step 3 The thickness-squared law, without solving anything</h3>
+      <p>Before solving, look only at the units (this is called dimensional analysis). \(\alpha\) has units of m²/s. If \(L\) (m) is half the thickness of the meat, the only way to combine \(\alpha\) and \(L\) into seconds is \(L^2/\alpha\).</p>
+      $$t_{\text{typ}} \sim \frac{L^2}{\alpha}$$
+      <p>So <strong>the cooking time grows with the square of the thickness</strong>. A steak twice as thick takes about four times as long, not twice. For a 3 cm piece (\(L = 1.5\) cm),</p>
+      $$\frac{L^2}{\alpha} = \frac{(0.015)^2}{1.4\times10^{-7}} \approx 1600\ \text{s} \approx 27\ \text{min}$$
+      <p>This is why sous vide time charts grow faster than linearly with thickness.</p>
+
+      <h3>Step 4 Find a shape that satisfies the equation</h3>
+      <p>Now look for an actual solution. The setup:</p>
+      <ul>
+        <li>The meat is a slab of thickness \(2L\), occupying \(-L \le x \le L\) (\(x = 0\) is the center)</li>
+        <li>The surfaces \(x = \pm L\) stay at the water temperature \(T_{\text{env}}\)</li>
+        <li>At \(t = 0\) the whole slab is at fridge temperature \(T_0\)</li>
+      </ul>
+      <p>To simplify, use \(\theta = T - T_{\text{env}}\), how far the meat is from the water temperature. Since \(T_{\text{env}}\) is a constant, \(\theta\) satisfies the same equation \(\partial\theta/\partial t = \alpha\,\partial^2\theta/\partial x^2\), with \(\theta = 0\) at the surfaces.</p>
+      <p>Try a solution whose shape stays fixed while its size decays exponentially:</p>
+      $$\theta(x,t) = C\cos\!\left(\frac{\pi x}{2L}\right)e^{-t/\tau}$$
+      <p>The cosine is largest at the center and equals \(\cos(\pm\pi/2) = 0\) at \(x = \pm L\), so it meets the boundary condition automatically. Substituting, the two sides are</p>
+      $$\frac{\partial\theta}{\partial t} = -\frac{1}{\tau}\,\theta,\qquad \alpha\,\frac{\partial^2\theta}{\partial x^2} = -\alpha\left(\frac{\pi}{2L}\right)^2\theta$$
+      <p>and they match when</p>
+      $$\boxed{\;\tau = \frac{4L^2}{\pi^2\alpha}\;}$$
+      <p>The \(e^{-t/\tau}\) at the start of this post is just the time part of this solution. It is Step 3's \(L^2/\alpha\) with a factor \(4/\pi^2 \approx 0.4\) in front.</p>
+
+      <div class="callout">
+        A caveat: the initial profile is "uniformly \(T_0\)", which a single cosine can't represent exactly. You need to add finer waves \(\cos(3\pi x/2L)\), \(\cos(5\pi x/2L)\), and so on (a Fourier series, usually taught in the second year). But the finer the wave, the shorter its \(\tau\) (by 1/9, 1/25, ...), so they die out quickly. After a short while, only the first cosine is left.
+      </div>
+
+      <p>The figure below shows the exact solution computed numerically: how the temperature profile inside the meat changes over time.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+          <line x1="80" y1="220" x2="560" y2="220" style="stroke:var(--color-line)" stroke-width="2"/>
+          <line x1="80" y1="30" x2="80" y2="220" style="stroke:var(--color-line)" stroke-width="2"/>
+          <line x1="560" y1="30" x2="560" y2="220" style="stroke:var(--color-line)" stroke-width="2"/>
+          <line x1="80" y1="49" x2="560" y2="49" style="stroke:var(--color-ink-soft)" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="74" y="53" font-size="11" text-anchor="end" style="fill:var(--color-ink-soft)">63°C</text>
+          <text x="74" y="215" font-size="11" text-anchor="end" style="fill:var(--color-ink-soft)">0°C</text>
+          <text x="74" y="179" font-size="11" text-anchor="end" style="fill:var(--color-ink-soft)">16°C</text>
+
+          <path d="M80.0,49.0 L96.0,62.5 L112.0,75.9 L128.0,88.9 L144.0,101.4 L160.0,113.3 L176.0,124.3 L192.0,134.5 L208.0,143.6 L224.0,151.6 L240.0,158.5 L256.0,164.2 L272.0,168.7 L288.0,171.8 L304.0,173.8 L320.0,174.4 L336.0,173.8 L352.0,171.8 L368.0,168.7 L384.0,164.2 L400.0,158.5 L416.0,151.6 L432.0,143.6 L448.0,134.5 L464.0,124.3 L480.0,113.3 L496.0,101.4 L512.0,88.9 L528.0,75.9 L544.0,62.5 L560.0,49.0" fill="none" style="stroke:var(--color-accent-soft)" stroke-width="2.5"/>
+          <path d="M80.0,49.0 L96.0,54.3 L112.0,59.5 L128.0,64.6 L144.0,69.5 L160.0,74.2 L176.0,78.6 L192.0,82.7 L208.0,86.4 L224.0,89.7 L240.0,92.6 L256.0,95.0 L272.0,96.9 L288.0,98.2 L304.0,99.1 L320.0,99.3 L336.0,99.1 L352.0,98.2 L368.0,96.9 L384.0,95.0 L400.0,92.6 L416.0,89.7 L432.0,86.4 L448.0,82.7 L464.0,78.6 L480.0,74.2 L496.0,69.5 L512.0,64.6 L528.0,59.5 L544.0,54.3 L560.0,49.0" fill="none" style="stroke:var(--color-accent)" stroke-width="2" stroke-dasharray="6 4"/>
+          <path d="M80.0,49.0 L96.0,50.3 L112.0,51.6 L128.0,52.9 L144.0,54.1 L160.0,55.3 L176.0,56.4 L192.0,57.5 L208.0,58.4 L224.0,59.2 L240.0,59.9 L256.0,60.5 L272.0,61.0 L288.0,61.4 L304.0,61.6 L320.0,61.6 L336.0,61.6 L352.0,61.4 L368.0,61.0 L384.0,60.5 L400.0,59.9 L416.0,59.2 L432.0,58.4 L448.0,57.5 L464.0,56.4 L480.0,55.3 L496.0,54.1 L512.0,52.9 L528.0,51.6 L544.0,50.3 L560.0,49.0" fill="none" style="stroke:var(--color-accent)" stroke-width="3"/>
+
+          <text x="320" y="192" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">5 min (core 17°C)</text>
+          <text x="320" y="117" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">15 min (core 45°C)</text>
+          <text x="320" y="78" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">30 min (core 58°C)</text>
+
+          <text x="80" y="240" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">surface</text>
+          <text x="320" y="240" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">center</text>
+          <text x="560" y="240" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">surface</text>
+        </svg>
+        <div class="caption">Temperature across a 3 cm piece of meat (starting at 5°C) in a 63°C bath, with α = 1.4×10⁻⁷ m²/s. At no time does any point rise above 63°C.</div>
+      </div>
+
+      <h3>Step 5 How long does it take?</h3>
+      <p>At the center (\(x = 0\)), \(\cos 0 = 1\). Once enough time has passed, the first term of the exact solution gives the core temperature</p>
+      $$T_{\text{core}}(t) \approx T_{\text{env}} - \frac{4}{\pi}\,(T_{\text{env}} - T_0)\,e^{-t/\tau}$$
+      <p>(the \(4/\pi\) comes from the Fourier series coefficient). For a 3 cm piece,</p>
+      $$\tau = \frac{4\times(0.015)^2}{\pi^2 \times 1.4\times10^{-7}} \approx 650\ \text{s} \approx 11\ \text{min}$$
+      <p>When does the core of meat that started at 5°C get within 0.5°C of 63°C? Solve for \(e^{-t/\tau}\) and take logs:</p>
+      $$t = \tau\,\ln\!\left(\frac{4}{\pi}\cdot\frac{63-5}{0.5}\right) = \tau \ln 148 \approx 5.0\,\tau \approx 54\ \text{min}$$
+      <p>That is only the time to <strong>reach</strong> 63°C. Japan's Food Sanitation Act sets the heat treatment standard for meat products at 63°C at the core for 30 minutes (or something equivalent or stronger). Holding for another 30 minutes after reaching temperature, a 3 cm piece needs close to an hour and a half in total.</p>
+      <p>Repeating the calculation for other thicknesses:</p>
+
+      <div class="table-wrap">
+        <table class="data">
+          <tr><th>Thickness</th><th>Time constant τ</th><th>Core reaches 62.5°C</th><th>Total with 30 min hold</th></tr>
+          <tr><td>2 cm</td><td>~5 min</td><td>~24 min</td><td>~55 min</td></tr>
+          <tr><td>3 cm</td><td>~11 min</td><td>~54 min</td><td>~1 h 25 min</td></tr>
+          <tr><td>4 cm</td><td>~19 min</td><td>~1 h 36 min</td><td>~2 h 5 min</td></tr>
+          <tr><td>5 cm</td><td>~30 min</td><td>~2 h 30 min</td><td>~3 h</td></tr>
+        </table>
+      </div>
+      <p>By this calculation, the common "63°C for one hour" recipe fits meat up to about 2 cm thick. Doubling the thickness (2 cm to 4 cm) makes the time to reach the core four times longer (24 to 96 minutes), just as Step 3 predicted.</p>
+
+      <h3>Step 6 Why can we say it never overshoots?</h3>
+      <p>Finally, let's check from the equation that the core never goes above the water temperature. Suppose a hot bump formed somewhere inside and rose above \(T_{\text{env}}\). At the top of the bump the profile curves downward, so \(\partial^2 T/\partial x^2 \le 0\), and the heat equation gives \(\partial T/\partial t \le 0\). <strong>The temperature there can't go up.</strong></p>
+      <p>As long as no heat is generated inside (meat doesn't heat itself), the interior can't exceed the higher of the initial temperature and the surface temperature. Mathematicians call this the maximum principle. In sous vide, the surface temperature is the water temperature, which you set to the final temperature, so no part of the meat goes above it.</p>
+      <p>In a pan, the surface is above 100°C. The maximum principle only guarantees the interior stays below the surface temperature, so by the time the center reaches the target, the outer layer has long gone past it. That is the grey, overcooked band you see around the edge of a pan-seared steak.</p>
+
+      <h3>Step 7 Limits of the model</h3>
+      <ul>
+        <li>The real surface temperature depends on how well the water transfers heat (the heat transfer coefficient), so it isn't exactly the water temperature. In a well-circulated bath, the approximation is quite good.</li>
+        <li>Meat isn't a perfect slab, and it has fat and bone. \(\alpha\) also varies by cut.</li>
+        <li>This is an idealized model, so leave some margin in real cooking times. Especially for chicken and pork, or when serving children or older people, follow a trusted time chart and check the core temperature with a thermometer.</li>
+      </ul>
+    </section>
+
+    <p>In short: in sous vide, the water temperature caps how done the meat gets, and the thickness sets how long it takes, growing with its square. When cooking thick cuts, plan for longer than you think.</p>
+
+    <h3>References</h3>
+    <ul class="refs">
+      <li>H. S. Carslaw, J. C. Jaeger, <em>Conduction of Heat in Solids</em>, Oxford University Press</li>
+      <li>D. E. Baldwin, <em>A Practical Guide to Sous Vide Cooking</em></li>
+    </ul>
+
+    <a class="back-link" href="../index.html">&larr; Back to Home</a>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Eatropy</span>
+  </div>
+</footer>
+
+</body>
+</html>

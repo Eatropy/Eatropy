@@ -115,6 +115,45 @@ nav.site-nav a {
 nav.site-nav a[aria-current="page"] { color: var(--color-ink-soft); }
 nav.site-nav a:hover { text-decoration: none; color: var(--color-ink-soft); }
 
+/* ---------- Language switch (EN / JA) ---------- */
+.lang-switch {
+  font-family: var(--font-latin);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+}
+
+.lang-switch a { color: var(--color-ink); }
+.lang-switch a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- English pages ---------- */
+html[lang="en"] body { line-height: 1.7; }
+
+html[lang="en"] .hero h1,
+html[lang="en"] .article-header h1,
+html[lang="en"] article.content h2,
+html[lang="en"] article.content h3,
+html[lang="en"] .post-entry h3 {
+  font-family: var(--font-serif);
+  letter-spacing: 0;
+}
+
+html[lang="en"] .hero h1 { font-weight: 400; font-style: italic; }
+
+/* 英語の記事タイトルは縦書きにせず、ラベルの下に横書きで置く */
+html[lang="en"] .post-entry h3 {
+  position: static;
+  writing-mode: horizontal-tb;
+  max-height: none;
+  margin: 10px 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+html[lang="en"] .sp-head { max-width: none; }
+html[lang="en"] .sp-figure { padding-right: 0; }
+
 /* ---------- Section labels ---------- */
 .posts h2,
 .kitchen h2,
@@ -747,6 +786,26 @@ article.content .refs li { margin: 0.3em 0; }
   }
 
   nav.site-nav a { font-size: 1.15rem; letter-spacing: 0.06em; }
+
+  .lang-switch { margin-top: 44px; font-size: 1rem; }
+
+  /* 英語のトップは縦書きにしない */
+  html[lang="en"] .hero .wrap {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    min-height: 0;
+    gap: 22px;
+  }
+
+  html[lang="en"] .hero h1 {
+    writing-mode: horizontal-tb;
+    font-size: 2.3rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    max-width: 560px;
+    margin-top: 60px;
+  }
 
   .wrap { padding: 0 48px 0 24px; margin: 0; }
   .wrap.narrow { margin: 0; }
