@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools — Eatropy</title>
+<meta name="description" content="Calculators for sous vide cooking time, boiled egg timing and microwave reheating, built on the heat equation. Enter the thickness, egg size, altitude or wattage and get a time.">
+<link rel="canonical" href="https://eatropy.github.io/Eatropy/en/tools.html">
+<link rel="alternate" hreflang="ja" href="https://eatropy.github.io/Eatropy/tools.html">
+<link rel="alternate" hreflang="en" href="https://eatropy.github.io/Eatropy/en/tools.html">
+<link rel="alternate" hreflang="x-default" href="https://eatropy.github.io/Eatropy/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eatropy.github.io/Eatropy/en/tools.html">
+<meta property="og:site_name" content="Eatropy">
+<meta property="og:title" content="Tools — Eatropy">
+<meta property="og:description" content="Calculators for sous vide cooking time, boiled egg timing and microwave reheating, built on the heat equation. Enter the thickness, egg size, altitude or wattage and get a time.">
+<meta property="og:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tools — Eatropy">
+<meta name="twitter:description" content="Calculators for sous vide cooking time, boiled egg timing and microwave reheating, built on the heat equation.">
+<meta name="twitter:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Shippori+Mincho:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="../js/tools.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <div class="logo"><a href="index.html" style="color:inherit">Eatr<em>o</em>py</a></div>
+    </div>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="index.html#kitchen">Kitchen</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+      <a href="index.html#latest">Latest</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="lang-switch"><a href="tools.html" lang="en" hreflang="en" aria-current="true">EN</a> / <a href="../tools.html" lang="ja" hreflang="ja">JA</a></div>
+  </div>
+</header>
+
+<section class="article-header">
+  <div class="wrap narrow">
+    <div class="meta">Tools</div>
+    <h1>Tools</h1>
+    <p class="subtitle">The formulas derived in the posts, ready to use: enter a few numbers and get a time.</p>
+  </div>
+</section>
+
+<article class="content tools">
+  <div class="wrap narrow">
+
+    <ul class="tools-index">
+      <li><a href="#sous-vide"><span>01</span>Sous vide cooking time</a></li>
+      <li><a href="#egg"><span>02</span>Boiled egg timing</a></li>
+      <li><a href="#microwave"><span>03</span>Microwave reheating time</a></li>
+    </ul>
+
+    <!-- 01 Sous vide -->
+    <section class="tool" id="sous-vide">
+      <div class="tool-label">No. 01 · Heat Transfer</div>
+      <h2>Sous vide cooking time</h2>
+      <p>Calculates how long it takes for the center of the meat to come within 0.5°C of the water temperature. The meat is treated as a slab of uniform thickness, and the heat equation is solved for it.</p>
+
+      <form class="tool-form" data-tool="sous-vide">
+        <label for="sv-thick">Thickness of the meat</label>
+        <span class="tool-input"><input id="sv-thick" name="thick" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="3"><i>cm</i></span>
+        <label for="sv-bath">Water temperature</label>
+        <span class="tool-input"><input id="sv-bath" name="bath" type="number" inputmode="decimal" min="40" max="85" step="0.5" value="63"><i>°C</i></span>
+        <label for="sv-start">Meat going in</label>
+        <span class="tool-input"><select id="sv-start" name="start">
+          <option value="5" selected>Straight from the fridge (5°C)</option>
+          <option value="20">At room temperature (20°C)</option>
+        </select></span>
+      </form>
+      <div class="tool-result" aria-live="polite"></div>
+      <div class="tool-chart" aria-hidden="true"></div>
+
+      <details class="tool-model">
+        <summary>How this works</summary>
+        <p>For a slab of thickness \(2L\) whose surfaces are held at the water temperature \(T_\text{env}\), the center temperature is</p>
+        $$\frac{T_\text{env} - T_\text{center}}{T_\text{env} - T_0} = \sum_{n=0}^{\infty}\frac{4}{\pi}\frac{(-1)^n}{2n+1}\exp\!\left(-\frac{(2n+1)^2\pi^2\alpha t}{4L^2}\right)$$
+        <p>We solve numerically for the time when this falls to \(0.5/(T_\text{env} - T_0)\), with thermal diffusivity \(\alpha = 1.4\times10^{-7}\) m²/s. When the water is at 63°C or above, we also show the total including 30 minutes, following the Japanese standard for heat-treating meat products (the center held at 63°C for 30 minutes).</p>
+        <p>Real meat isn't a slab, and \(\alpha\) varies between cuts. Leave some margin, and check the center temperature of chicken and pork with a thermometer. The derivation is in <a href="posts/sous-vide-heat.html">Sous Vide and the Heat Equation</a>.</p>
+      </details>
+    </section>
+
+    <!-- 02 Egg -->
+    <section class="tool" id="egg">
+      <div class="tool-label">No. 02 · Heat Transfer</div>
+      <h2>Boiled egg timing</h2>
+      <p>Calculates the time from putting the egg into boiling water until the center of the yolk reaches each temperature. Enter your altitude to use the boiling point there.</p>
+
+      <form class="tool-form" data-tool="egg">
+        <label for="egg-size">Egg size (Japanese grades)</label>
+        <span class="tool-input"><select id="egg-size" name="size">
+          <option value="49">S (46–52 g)</option>
+          <option value="55">MS (52–58 g)</option>
+          <option value="61" selected>M (58–64 g)</option>
+          <option value="67">L (64–70 g)</option>
+          <option value="73">LL (70–76 g)</option>
+        </select></span>
+        <label for="egg-start">Egg going in</label>
+        <span class="tool-input"><select id="egg-start" name="start">
+          <option value="5" selected>Straight from the fridge (5°C)</option>
+          <option value="20">At room temperature (20°C)</option>
+        </select></span>
+        <label for="egg-alt">Altitude</label>
+        <span class="tool-input"><input id="egg-alt" name="alt" type="number" inputmode="numeric" min="0" max="5000" step="100" value="0"><i>m</i></span>
+      </form>
+      <div class="tool-result" aria-live="polite"></div>
+      <div class="tool-chart" aria-hidden="true"></div>
+
+      <details class="tool-model">
+        <summary>How this works</summary>
+        <p>The egg is treated as a sphere of the same volume (radius \(R\)). With its surface held at the water temperature \(T_w\), the center temperature is</p>
+        $$\frac{T_w - T_\text{center}}{T_w - T_0} = 2\sum_{n=1}^{\infty}(-1)^{n+1}\exp\!\left(-\frac{n^2\pi^2\alpha t}{R^2}\right)$$
+        <p>An egg is oval rather than round, so heat reaches its middle faster than in a sphere of the same volume. To account for this, the calculator uses an effective thermal diffusivity \(\alpha \approx 1.7\times10^{-7}\) m²/s (about 20% above the measured value for egg white, 1.4×10⁻⁷), chosen so that a fridge-cold M egg in boiling water is hard-boiled at 12 minutes.</p>
+        <p>The boiling point comes from the air pressure at your altitude and the Clausius–Clapeyron equation. At the summit of Mount Fuji (3776 m) it is about 87°C. The calculation ignores the drop in water temperature when the eggs go in, so use plenty of water. Ice baths and easy peeling are covered in <a href="posts/egg-thermal-shock.html">Ice-Bathing Boiled Eggs</a>.</p>
+      </details>
+    </section>
+
+    <!-- 03 Microwave -->
+    <section class="tool" id="microwave">
+      <div class="tool-label">No. 03 · Electromagnetic Waves</div>
+      <h2>Microwave reheating time</h2>
+      <p>Works out the heat needed from the food's weight and specific heat (plus the latent heat if it's frozen), then divides by the oven's power. From the thickness, it also estimates how long to let the food stand afterward.</p>
+
+      <form class="tool-form" data-tool="microwave">
+        <label for="mw-food">Food</label>
+        <span class="tool-input"><select id="mw-food" name="food">
+          <option value="0.6" selected>Cooked rice</option>
+          <option value="0.7">Meat, fish or vegetables</option>
+          <option value="0.9">Soup or drinks</option>
+        </select></span>
+        <label for="mw-mass">Weight</label>
+        <span class="tool-input"><input id="mw-mass" name="mass" type="number" inputmode="numeric" min="10" max="3000" step="10" value="150"><i>g</i></span>
+        <label for="mw-start">Starting from</label>
+        <span class="tool-input"><select id="mw-start" name="start">
+          <option value="5">Chilled (5°C)</option>
+          <option value="20">Room temperature (20°C)</option>
+          <option value="-18" selected>Frozen (−18°C)</option>
+        </select></span>
+        <label for="mw-target">Heat to</label>
+        <span class="tool-input"><select id="mw-target" name="target">
+          <option value="60">Warm, for drinks (60°C)</option>
+          <option value="70" selected>Ready to eat (70°C)</option>
+          <option value="75">Hot all the way through (75°C)</option>
+        </select></span>
+        <label for="mw-power">Power</label>
+        <span class="tool-input"><select id="mw-power" name="power">
+          <option value="500">500 W</option>
+          <option value="600" selected>600 W</option>
+          <option value="700">700 W</option>
+          <option value="800">800 W</option>
+          <option value="1000">1000 W</option>
+        </select></span>
+        <label for="mw-thick">Thickness at the thinnest</label>
+        <span class="tool-input"><select id="mw-thick" name="thick">
+          <option value="2">2 cm</option>
+          <option value="3" selected>3 cm</option>
+          <option value="4">4 cm</option>
+          <option value="5">5 cm</option>
+          <option value="6">6 cm</option>
+        </select></span>
+      </form>
+      <div class="tool-result" aria-live="polite"></div>
+
+      <details class="tool-model">
+        <summary>How this works</summary>
+        <p>With \(w\) the fraction of water in the food (0.6 for rice, 0.7 for meat and vegetables, 0.9 for soup), the specific heat is taken as \(c = 4.18w + 1.4(1-w)\) J/(g·K), or \(2.1w + 1.4(1-w)\) J/(g·K) when frozen. The heat needed is</p>
+        $$Q = m\,c_\text{frozen}\,(0 - T_0) + 334\,w\,m + m\,c\,(T_\text{target} - 0)$$
+        <p>(if the food isn't frozen, only the last term is used, with \(T_0\) in place of \(0\)). Assuming 70% of the rated power \(P\) is actually absorbed by the food, the time is \(Q/(0.7P)\). The 0.7 was chosen to match the times printed on rice and milk packaging.</p>
+        <p>Microwaves heat directly only to about 1.5 cm below the surface, so the core inside that warms by conduction. With \(2c\) the thickness of the core, the time constant \(4c^2/(\pi^2\alpha)\) is used as the standing time. More in <a href="posts/microwave-standing-wave.html">Microwave Hot Spots and Standing Waves</a>.</p>
+      </details>
+    </section>
+
+    <p class="tools-caution">All of these are estimates from simplified models. To make sure food is safely cooked, check the center temperature with a thermometer.</p>
+
+    <a class="back-link" href="index.html">&larr; Back to Home</a>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Eatropy</span>
+  </div>
+</footer>
+
+</body>
+</html>

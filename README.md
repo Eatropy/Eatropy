@@ -8,6 +8,8 @@
 
 - `index.html` — トップページ(記事一覧)
 - `about.html` — About ページ
+- `tools.html` — 計算機(低温調理、ゆで卵、電子レンジ)。計算は `js/tools.js`
+- `en/` — 英語版
 - `posts/` — 記事ページ
 - `css/style.css` — スタイル
 

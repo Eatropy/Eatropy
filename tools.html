@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>計算機 — Eatropy</title>
+<meta name="description" content="低温調理の加熱時間、ゆで卵の茹で時間、電子レンジの温め時間を、熱伝導の式から計算します。肉の厚さ、卵の大きさ、標高、ワット数を入れるだけで使えます。">
+<link rel="canonical" href="https://eatropy.github.io/Eatropy/tools.html">
+<link rel="alternate" hreflang="ja" href="https://eatropy.github.io/Eatropy/tools.html">
+<link rel="alternate" hreflang="en" href="https://eatropy.github.io/Eatropy/en/tools.html">
+<link rel="alternate" hreflang="x-default" href="https://eatropy.github.io/Eatropy/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eatropy.github.io/Eatropy/tools.html">
+<meta property="og:site_name" content="Eatropy">
+<meta property="og:title" content="計算機 — Eatropy">
+<meta property="og:description" content="低温調理の加熱時間、ゆで卵の茹で時間、電子レンジの温め時間を、熱伝導の式から計算します。肉の厚さ、卵の大きさ、標高、ワット数を入れるだけで使えます。">
+<meta property="og:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="計算機 — Eatropy">
+<meta name="twitter:description" content="低温調理の加熱時間、ゆで卵の茹で時間、電子レンジの温め時間を、熱伝導の式から計算します。">
+<meta name="twitter:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Shippori+Mincho:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/tools.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <div class="logo"><a href="index.html" style="color:inherit">Eatr<em>o</em>py</a></div>
+    </div>
+    <nav class="site-nav" aria-label="サイト内">
+      <a href="index.html">Home</a>
+      <a href="index.html#kitchen">Kitchen</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+      <a href="index.html#latest">Latest</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="lang-switch"><a href="en/tools.html" lang="en" hreflang="en">EN</a> / <a href="tools.html" lang="ja" hreflang="ja" aria-current="true">JA</a></div>
+  </div>
+</header>
+
+<section class="article-header">
+  <div class="wrap narrow">
+    <div class="meta">Tools</div>
+    <h1>計算機</h1>
+    <p class="subtitle">記事で導いた式を、数字を入れるだけで使えるようにしました。</p>
+  </div>
+</section>
+
+<article class="content tools">
+  <div class="wrap narrow">
+
+    <ul class="tools-index">
+      <li><a href="#sous-vide"><span>01</span>低温調理の加熱時間</a></li>
+      <li><a href="#egg"><span>02</span>ゆで卵の茹で時間</a></li>
+      <li><a href="#microwave"><span>03</span>電子レンジの温め時間</a></li>
+    </ul>
+
+    <!-- 01 低温調理 -->
+    <section class="tool" id="sous-vide">
+      <div class="tool-label">No. 01 · Heat Transfer</div>
+      <h2>低温調理の加熱時間</h2>
+      <p>肉の中心が、お湯の温度の0.5℃手前に届くまでの時間を計算します。肉を厚さが一定の板とみなし、熱伝導方程式を解いています。</p>
+
+      <form class="tool-form" data-tool="sous-vide">
+        <label for="sv-thick">肉の厚さ</label>
+        <span class="tool-input"><input id="sv-thick" name="thick" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="3"><i>cm</i></span>
+        <label for="sv-bath">お湯の温度</label>
+        <span class="tool-input"><input id="sv-bath" name="bath" type="number" inputmode="decimal" min="40" max="85" step="0.5" value="63"><i>℃</i></span>
+        <label for="sv-start">入れる前の肉</label>
+        <span class="tool-input"><select id="sv-start" name="start">
+          <option value="5" selected>冷蔵庫から出してすぐ(5℃)</option>
+          <option value="20">室温に置いておいた(20℃)</option>
+        </select></span>
+      </form>
+      <div class="tool-result" aria-live="polite"></div>
+      <div class="tool-chart" aria-hidden="true"></div>
+
+      <details class="tool-model">
+        <summary>この計算のしくみ</summary>
+        <p>厚さ \(2L\) の板の表面をお湯の温度 \(T_\text{env}\) に保ったとき、中心温度は</p>
+        $$\frac{T_\text{env} - T_\text{中心}}{T_\text{env} - T_0} = \sum_{n=0}^{\infty}\frac{4}{\pi}\frac{(-1)^n}{2n+1}\exp\!\left(-\frac{(2n+1)^2\pi^2\alpha t}{4L^2}\right)$$
+        <p>となります。この値が \(0.5/(T_\text{env} - T_0)\) まで下がる時刻を数値的に求めています。熱拡散率は \(\alpha = 1.4\times10^{-7}\) m²/s。お湯が63℃以上のときは、食肉製品の加熱殺菌の基準(中心部を63℃で30分間)にあわせて、30分を足した合計も出します。</p>
+        <p>実際の肉は板ではなく、部位によって \(\alpha\) も変わります。時間には余裕を持たせ、鶏肉や豚肉は中心温度を温度計で確かめてください。導き方は<a href="posts/sous-vide-heat.html">低温調理と熱伝導方程式</a>に書きました。</p>
+      </details>
+    </section>
+
+    <!-- 02 ゆで卵 -->
+    <section class="tool" id="egg">
+      <div class="tool-label">No. 02 · Heat Transfer</div>
+      <h2>ゆで卵の茹で時間</h2>
+      <p>沸騰したお湯に卵を入れてから、黄身の中心が各温度に届くまでの時間を計算します。標高を入れると、その高さでの沸点で計算します。</p>
+
+      <form class="tool-form" data-tool="egg">
+        <label for="egg-size">卵のサイズ</label>
+        <span class="tool-input"><select id="egg-size" name="size">
+          <option value="49">S(46〜52 g)</option>
+          <option value="55">MS(52〜58 g)</option>
+          <option value="61" selected>M(58〜64 g)</option>
+          <option value="67">L(64〜70 g)</option>
+          <option value="73">LL(70〜76 g)</option>
+        </select></span>
+        <label for="egg-start">入れる前の卵</label>
+        <span class="tool-input"><select id="egg-start" name="start">
+          <option value="5" selected>冷蔵庫から出してすぐ(5℃)</option>
+          <option value="20">室温に置いておいた(20℃)</option>
+        </select></span>
+        <label for="egg-alt">標高</label>
+        <span class="tool-input"><input id="egg-alt" name="alt" type="number" inputmode="numeric" min="0" max="5000" step="100" value="0"><i>m</i></span>
+      </form>
+      <div class="tool-result" aria-live="polite"></div>
+      <div class="tool-chart" aria-hidden="true"></div>
+
+      <details class="tool-model">
+        <summary>この計算のしくみ</summary>
+        <p>卵を、同じ体積の球(半径 \(R\))とみなします。表面がお湯の温度 \(T_w\) に保たれるとき、中心温度は</p>
+        $$\frac{T_w - T_\text{中心}}{T_w - T_0} = 2\sum_{n=1}^{\infty}(-1)^{n+1}\exp\!\left(-\frac{n^2\pi^2\alpha t}{R^2}\right)$$
+        <p>です。卵は球ではなくだ円形なので、同じ体積の球より速く中まで熱が届きます。この計算機では、その効果をまとめて熱拡散率を \(\alpha \approx 1.7\times10^{-7}\) m²/s(白身の値1.4×10⁻⁷より2割ほど大きい)とし、Mサイズの冷蔵卵を沸騰したお湯に入れて12分で固ゆでになるように合わせました。</p>
+        <p>沸点は、標高から気圧を求め、クラウジウス=クラペイロンの式で計算しています。富士山頂(3776 m)ではおよそ87℃です。卵を入れたときにお湯の温度が下がる効果は入れていないので、お湯はたっぷり使ってください。急冷と殻の剥けやすさについては<a href="posts/egg-thermal-shock.html">卵の急冷と殻剥がしの物理</a>に書きました。</p>
+      </details>
+    </section>
+
+    <!-- 03 電子レンジ -->
+    <section class="tool" id="microwave">
+      <div class="tool-label">No. 03 · Electromagnetic Waves</div>
+      <h2>電子レンジの温め時間</h2>
+      <p>温めるのに必要な熱量を、食品の重さと比熱(凍っている場合は融解熱も)から計算し、電子レンジの出力で割って時間を出します。厚さからは、温めたあと置いておく時間の目安も出します。</p>
+
+      <form class="tool-form" data-tool="microwave">
+        <label for="mw-food">食品</label>
+        <span class="tool-input"><select id="mw-food" name="food">
+          <option value="0.6" selected>ご飯</option>
+          <option value="0.7">おかず(肉・魚・野菜)</option>
+          <option value="0.9">汁物・飲み物</option>
+        </select></span>
+        <label for="mw-mass">重さ</label>
+        <span class="tool-input"><input id="mw-mass" name="mass" type="number" inputmode="numeric" min="10" max="3000" step="10" value="150"><i>g</i></span>
+        <label for="mw-start">温める前</label>
+        <span class="tool-input"><select id="mw-start" name="start">
+          <option value="5">冷蔵(5℃)</option>
+          <option value="20">室温(20℃)</option>
+          <option value="-18" selected>冷凍(−18℃)</option>
+        </select></span>
+        <label for="mw-target">仕上がり</label>
+        <span class="tool-input"><select id="mw-target" name="target">
+          <option value="60">飲みごろ(60℃)</option>
+          <option value="70" selected>食べごろ(70℃)</option>
+          <option value="75">中までしっかり(75℃)</option>
+        </select></span>
+        <label for="mw-power">出力</label>
+        <span class="tool-input"><select id="mw-power" name="power">
+          <option value="500">500 W</option>
+          <option value="600" selected>600 W</option>
+          <option value="700">700 W</option>
+          <option value="800">800 W</option>
+          <option value="1000">1000 W</option>
+        </select></span>
+        <label for="mw-thick">いちばん薄い方向の厚さ</label>
+        <span class="tool-input"><select id="mw-thick" name="thick">
+          <option value="2">2 cm</option>
+          <option value="3" selected>3 cm</option>
+          <option value="4">4 cm</option>
+          <option value="5">5 cm</option>
+          <option value="6">6 cm</option>
+        </select></span>
+      </form>
+      <div class="tool-result" aria-live="polite"></div>
+
+      <details class="tool-model">
+        <summary>この計算のしくみ</summary>
+        <p>食品の水分の割合を \(w\)(ご飯0.6、おかず0.7、汁物0.9)として、比熱を \(c = 4.18w + 1.4(1-w)\) J/(g·K)、凍っているときは \(2.1w + 1.4(1-w)\) J/(g·K) とします。必要な熱量は</p>
+        $$Q = m\,c_\text{凍}\,(0 - T_0) + 334\,w\,m + m\,c\,(T_\text{仕上がり} - 0)$$
+        <p>(冷凍でない場合は最後の項だけで、\(0\) の代わりに \(T_0\) を使います)。表示出力 \(P\) のうち実際に食品に吸われる割合を0.7として、時間は \(Q/(0.7P)\) です。0.7は、ご飯や牛乳のパッケージに書かれた目安時間に合うように決めた値です。</p>
+        <p>マイクロ波が直接温めるのは表面から約1.5 cmまでなので、それより内側の芯は熱伝導で温まります。芯の厚さを \(2c\) として、時定数 \(4c^2/(\pi^2\alpha)\) を置く時間の目安にしています。詳しくは<a href="posts/microwave-standing-wave.html">電子レンジの加熱ムラと定在波</a>に書きました。</p>
+      </details>
+    </section>
+
+    <p class="tools-caution">どの計算も、単純化したモデルによる目安です。食中毒を防ぐための加熱は、温度計で中心温度を確かめるのが確実です。</p>
+
+    <a class="back-link" href="index.html">&larr; Home に戻る</a>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Eatropy</span>
+  </div>
+</footer>
+
+</body>
+</html>
