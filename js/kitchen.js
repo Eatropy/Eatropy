@@ -226,7 +226,7 @@
 
   var L = K.links;
   var PH = {
-    emulsion: "ソースのとろみは「乳化」によるもの。ゆで汁に溶け出したでんぷんが油の粒を包み、本来混ざらない水と油をつなぎとめる。",
+    emulsion: "ソースのとろみは乳化によるもの。ゆで汁に溶け出したでんぷんが油の粒を包み、本来混ざらない水と油をつなぎとめる。",
     reduce: "煮詰めているあいだ、ソースの温度は水の沸点(約100℃)に張り付く。水分が減るほど味が濃くなるが、水が少なくなると温度が上がって焦げやすくなるので、終盤は火を弱める。",
     cream: "生クリームは乳脂肪が多いので、煮詰めても分離しにくい。牛乳を使うときは、タンパク質が熱と酸で固まりやすいので、ぐらぐら煮立てないこと。",
     risotto: "米を洗わずに使うのは、表面のでんぷんを残すため。でんぷんは60〜70℃以上で水を吸ってふくらみ(糊化)、煮汁にとろみを与える。",
@@ -714,7 +714,7 @@
 
     // 入力した呼び名に置き換える(例:白身魚 → 鯛、きのこ → しめじ)
     var swap = Object.keys(labels).filter(function (k) {
-      // 「ねぎ」⊂「玉ねぎ」のように、他の材料名の一部になる名前は置き換えない
+      // ねぎ ⊂ 玉ねぎ のように、他の材料名の一部になる名前は置き換えない
       return !Object.keys(K.aliases).some(function (o) { return o !== k && o.indexOf(k) !== -1; });
     }).sort(function (a, b) { return b.length - a.length; });
     if (swap.length) {
@@ -793,7 +793,7 @@
       else if (it.key && norm(it.key) !== norm(it.raw)) label += " → " + it.key;
       chip.appendChild(el("span", null, label));
       if (it.pantry) chip.title = "調味料は家にあるものとして扱います";
-      else if (it.source) chip.title = "Wikipedia「" + it.source + "」をもとに種類を判定しました";
+      else if (it.source) chip.title = "Wikipedia の " + it.source + " の項目をもとに種類を判定しました";
       else if (!it.key && !it.checking) chip.title = it.failed === "network" ? "Wikipedia に接続できませんでした" : "種類を判定できなかった材料です";
       var x = el("button", "chip-x", "×");
       x.type = "button";
@@ -863,7 +863,7 @@
     var unknownItems = items.filter(function (it) { return !it.pantry && !it.key && !it.checking; });
     if (unknownItems.length) {
       var box = el("div", "kitchen-unknown");
-      box.appendChild(el("p", null, "「" + unknownItems.map(function (it) { return it.raw; }).join("」「") + "」は種類を判定できなかったので、レシピには使っていません。ネットで調べることができます。"));
+      box.appendChild(el("p", null, unknownItems.map(function (it) { return it.raw; }).join("、") + " は種類を判定できなかったので、レシピには使っていません。ネットで調べることができます。"));
       unknownItems.forEach(function (it) {
         var row = el("p", "kitchen-search");
         [["fr", "フレンチ", "フランス料理"], ["it", "イタリアン", "イタリア料理"]].forEach(function (c) {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>低温調理と熱伝導方程式 — Eatropy</title>
-<meta name="description" content="なぜ低温調理は失敗しにくいのか。フーリエの法則から熱伝導方程式を組み立て、肉の中心温度の上がり方と「厚さの2乗」の法則を導きます。">
+<meta name="description" content="なぜ低温調理は失敗しにくいのか。フーリエの法則から熱伝導方程式を組み立て、肉の中心温度の上がり方と、加熱時間が厚さの2乗に比例する理由を導きます。">
 <link rel="canonical" href="https://eatropy.github.io/Eatropy/posts/sous-vide-heat.html">
 <link rel="alternate" hreflang="ja" href="https://eatropy.github.io/Eatropy/posts/sous-vide-heat.html">
 <link rel="alternate" hreflang="en" href="https://eatropy.github.io/Eatropy/en/posts/sous-vide-heat.html">
@@ -13,12 +13,12 @@
 <meta property="og:url" content="https://eatropy.github.io/Eatropy/posts/sous-vide-heat.html">
 <meta property="og:site_name" content="Eatropy">
 <meta property="og:title" content="低温調理と熱伝導方程式 — Eatropy">
-<meta property="og:description" content="なぜ低温調理は失敗しにくいのか。フーリエの法則から熱伝導方程式を組み立て、肉の中心温度の上がり方と「厚さの2乗」の法則を導きます。">
+<meta property="og:description" content="なぜ低温調理は失敗しにくいのか。フーリエの法則から熱伝導方程式を組み立て、肉の中心温度の上がり方と、加熱時間が厚さの2乗に比例する理由を導きます。">
 <meta property="og:image" content="https://eatropy.github.io/Eatropy/og-image.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="低温調理と熱伝導方程式 — Eatropy">
-<meta name="twitter:description" content="なぜ低温調理は失敗しにくいのか。フーリエの法則から熱伝導方程式を組み立て、肉の中心温度の上がり方と「厚さの2乗」の法則を導きます。">
+<meta name="twitter:description" content="なぜ低温調理は失敗しにくいのか。フーリエの法則から熱伝導方程式を組み立て、肉の中心温度の上がり方と、加熱時間が厚さの2乗に比例する理由を導きます。">
 <meta name="twitter:image" content="https://eatropy.github.io/Eatropy/og-image.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@
   <div class="wrap narrow">
     <div class="meta">Heat Transfer · 2026.10.19</div>
     <h1>低温調理と熱伝導方程式</h1>
-    <p class="subtitle">なぜ低温調理は「放っておいても失敗しにくい」のか。</p>
+    <p class="subtitle">なぜ低温調理は、放っておいても失敗しにくいのか。</p>
   </div>
 </section>
 
@@ -64,7 +64,7 @@
 
     <div class="callout">
       \(T(t) = T_{\text{env}} - (T_{\text{env}} - T_0)\,e^{-t/\tau}\)<br>
-      \(T_0\) はお湯に入れたときの肉の温度。\(\tau\)(タウ)は「時定数」と呼ばれ、温度差が約1/3(正確には \(1/e\))に縮むまでの時間を表す。肉の厚さと材質で決まる。時間が十分たつと中心温度は \(T_{\text{env}}\) に限りなく近づくが、それを超えることはない。
+      \(T_0\) はお湯に入れたときの肉の温度。\(\tau\)(タウ)は時定数と呼ばれ、温度差が約1/3(正確には \(1/e\))に縮むまでの時間を表す。肉の厚さと材質で決まる。時間が十分たつと中心温度は \(T_{\text{env}}\) に限りなく近づくが、それを超えることはない。
     </div>
 
     <div class="diagram">
@@ -104,28 +104,28 @@
       <h3>Step 1 熱は温度の高い方から低い方へ:フーリエの法則</h3>
       <p>まず、熱がどう流れるかを決める経験則から始める。話を簡単にするため、肉の厚さ方向(\(x\) 方向)の熱の流れだけを考える。1秒あたり、1 m² あたりに流れる熱の量を熱流束 \(q\)(単位 W/m²)と呼ぶ。\(q\) は温度の傾きに比例する。</p>
       $$q = -k\,\frac{\partial T}{\partial x}$$
-      <p>これがフーリエの法則だ。\(k\) は熱伝導率(W/(m·K))で、肉ならおよそ 0.5 W/(m·K) 程度。マイナスがついているのは、「温度が下がっていく向きに熱が流れる」ことを表すためだ。\(\partial T/\partial x &gt; 0\)(右ほど熱い)なら \(q &lt; 0\)、つまり熱は左向きに流れる。</p>
-      <p>\(\partial\)(ラウンド・ディー)は偏微分の記号で、「時間 \(t\) を止めたまま、\(x\) についてだけ微分する」という意味だと思えばよい。</p>
+      <p>これがフーリエの法則だ。\(k\) は熱伝導率(W/(m·K))で、肉ならおよそ 0.5 W/(m·K) 程度。マイナスがついているのは、熱が温度の下がる向きに流れることを表すためだ。\(\partial T/\partial x &gt; 0\)(右ほど熱い)なら \(q &lt; 0\)、つまり熱は左向きに流れる。</p>
+      <p>\(\partial\)(ラウンド・ディー)は偏微分の記号で、時間 \(t\) を止めたまま \(x\) についてだけ微分する、という意味だと思えばよい。</p>
 
       <h3>Step 2 薄い一枚に注目して、エネルギーの出入りを数える</h3>
-      <p>肉の中から、位置 \(x\) と \(x+\Delta x\) にはさまれた、厚さ \(\Delta x\)、断面積 \(A\) の薄い一枚を切り出して考える。この一枚の温度が時間 \(\Delta t\) のあいだにどれだけ上がるかは、「左から入ってくる熱」と「右へ出ていく熱」の差で決まる。</p>
+      <p>肉の中から、位置 \(x\) と \(x+\Delta x\) にはさまれた、厚さ \(\Delta x\)、断面積 \(A\) の薄い一枚を切り出して考える。この一枚の温度が時間 \(\Delta t\) のあいだにどれだけ上がるかは、左から入ってくる熱と右へ出ていく熱の差で決まる。</p>
       $$\underbrace{\rho c\,A\,\Delta x}_{\text{熱容量}}\;\Delta T = \Big[\,q(x) - q(x+\Delta x)\,\Big]\,A\,\Delta t$$
-      <p>左辺は「この一枚の温度を \(\Delta T\) 上げるのに必要な熱」。\(\rho\) は密度(kg/m³)、\(c\) は比熱(J/(kg·K))だ。\(\rho A \Delta x\) がこの一枚の質量なので、高校物理の \(Q = mc\Delta T\) と同じ形をしている。右辺は「入ってきた熱 − 出ていった熱」だ。</p>
+      <p>左辺は、この一枚の温度を \(\Delta T\) 上げるのに必要な熱だ。\(\rho\) は密度(kg/m³)、\(c\) は比熱(J/(kg·K))だ。\(\rho A \Delta x\) がこの一枚の質量なので、高校物理の \(Q = mc\Delta T\) と同じ形をしている。右辺は、入ってきた熱から出ていった熱を引いたものだ。</p>
       <p>右辺の \(q(x+\Delta x)\) を、テイラー展開の1次までで近似する。</p>
       $$q(x+\Delta x) \approx q(x) + \frac{\partial q}{\partial x}\,\Delta x$$
       <p>これを代入すると、右辺は \(-\dfrac{\partial q}{\partial x}\,\Delta x\,A\,\Delta t\) になる。両辺を \(A\,\Delta x\,\Delta t\) で割って \(\Delta t \to 0\) とすれば、</p>
       $$\rho c\,\frac{\partial T}{\partial t} = -\frac{\partial q}{\partial x}$$
       <p>ここに Step 1 のフーリエの法則 \(q = -k\,\partial T/\partial x\) を入れると、</p>
       $$\boxed{\;\frac{\partial T}{\partial t} = \alpha\,\frac{\partial^2 T}{\partial x^2}\;},\qquad \alpha = \frac{k}{\rho c}$$
-      <p>これが<strong>熱伝導方程式</strong>(熱拡散方程式)だ。\(\alpha\) は熱拡散率と呼ばれ、「熱がどれだけ速く広がるか」を表す。肉の場合、\(k \approx 0.48\) W/(m·K)、\(\rho \approx 1050\) kg/m³、\(c \approx 3300\) J/(kg·K) とすると、</p>
+      <p>これが<strong>熱伝導方程式</strong>(熱拡散方程式)だ。\(\alpha\) は熱拡散率と呼ばれ、熱がどれだけ速く広がるかを表す。肉の場合、\(k \approx 0.48\) W/(m·K)、\(\rho \approx 1050\) kg/m³、\(c \approx 3300\) J/(kg·K) とすると、</p>
       $$\alpha = \frac{0.48}{1050 \times 3300} \approx 1.4 \times 10^{-7}\ \text{m}^2/\text{s}$$
 
       <div class="callout">
-        式の読み方:右辺の \(\partial^2 T/\partial x^2\) は温度分布の「曲がり具合」。温度のグラフが下に凸(まわりより冷たい谷)になっている場所は \(\partial^2 T/\partial x^2 &gt; 0\) なので温度が上がり、上に凸(まわりより熱い山)の場所は温度が下がる。つまり<strong>熱伝導は、温度のでこぼこをならしていく働き</strong>をしている。
+        式の読み方:右辺の \(\partial^2 T/\partial x^2\) は温度分布の曲がり具合を表す。温度のグラフが下に凸(まわりより冷たい谷)になっている場所は \(\partial^2 T/\partial x^2 &gt; 0\) なので温度が上がり、上に凸(まわりより熱い山)の場所は温度が下がる。つまり<strong>熱伝導は、温度のでこぼこをならしていく働き</strong>をしている。
       </div>
 
-      <h3>Step 3 解かなくてもわかる「厚さの2乗」の法則</h3>
-      <p>方程式を解く前に、単位だけを見てみる(次元解析と呼ばれる方法)。\(\alpha\) の単位は m²/s。肉の厚さの半分を \(L\)(m)とすると、\(\alpha\) と \(L\) を組み合わせて「秒」の単位になるのは \(L^2/\alpha\) しかない。</p>
+      <h3>Step 3 解かなくてもわかる、厚さの2乗の法則</h3>
+      <p>方程式を解く前に、単位だけを見てみる(次元解析と呼ばれる方法)。\(\alpha\) の単位は m²/s。肉の厚さの半分を \(L\)(m)とすると、\(\alpha\) と \(L\) を組み合わせて秒の単位になるのは \(L^2/\alpha\) しかない。</p>
       $$t_{\text{特徴}} \sim \frac{L^2}{\alpha}$$
       <p>つまり、<strong>火が通るまでの時間は厚さの2乗に比例する</strong>。厚さが2倍のステーキは、2倍ではなく約4倍の時間がかかる。厚さ3 cm(\(L = 1.5\) cm)の肉なら、</p>
       $$\frac{L^2}{\alpha} = \frac{(0.015)^2}{1.4\times10^{-7}} \approx 1600\ \text{s} \approx 27\ \text{分}$$
@@ -138,8 +138,8 @@
         <li>表面 \(x = \pm L\) は、お湯の温度 \(T_{\text{env}}\) に保たれる</li>
         <li>はじめ(\(t = 0\))は全体が冷蔵庫の温度 \(T_0\)</li>
       </ul>
-      <p>計算を楽にするため、「お湯の温度からどれだけ離れているか」を表す量 \(\theta = T - T_{\text{env}}\) を使う。\(T_{\text{env}}\) は定数なので、\(\theta\) もまったく同じ方程式 \(\partial\theta/\partial t = \alpha\,\partial^2\theta/\partial x^2\) を満たし、表面では \(\theta = 0\) になる。</p>
-      <p>ここで、「形は変わらずに、全体の大きさだけが指数関数的に小さくなる」解を試してみる。</p>
+      <p>計算を楽にするため、お湯の温度からどれだけ離れているかを表す量 \(\theta = T - T_{\text{env}}\) を使う。\(T_{\text{env}}\) は定数なので、\(\theta\) もまったく同じ方程式 \(\partial\theta/\partial t = \alpha\,\partial^2\theta/\partial x^2\) を満たし、表面では \(\theta = 0\) になる。</p>
+      <p>ここで、形は変わらずに全体の大きさだけが指数関数的に小さくなる解を試してみる。</p>
       $$\theta(x,t) = C\cos\!\left(\frac{\pi x}{2L}\right)e^{-t/\tau}$$
       <p>\(\cos\) を選んだのは、中心で一番大きく、表面 \(x = \pm L\) で \(\cos(\pm\pi/2) = 0\) となって境界条件を自動的に満たすからだ。代入して確かめてみよう。左辺と右辺をそれぞれ計算すると、</p>
       $$\frac{\partial\theta}{\partial t} = -\frac{1}{\tau}\,\theta,\qquad \alpha\,\frac{\partial^2\theta}{\partial x^2} = -\alpha\left(\frac{\pi}{2L}\right)^2\theta$$
@@ -148,7 +148,7 @@
       <p>であればよい。記事の最初に書いた \(e^{-t/\tau}\) は、この解の時間の部分だったわけだ。Step 3 の \(L^2/\alpha\) に、\(4/\pi^2 \approx 0.4\) という係数がついた形になっている。</p>
 
       <div class="callout">
-        補足:はじめの温度分布は「全体が一様に \(T_0\)」なので、厳密にはこの \(\cos\) ひとつでは表せない。実際には \(\cos(3\pi x/2L)\)、\(\cos(5\pi x/2L)\)… と、細かく波打つ形を足し合わせる必要がある(フーリエ級数。大学2年ごろに習う)。ただし細かい波ほど \(\tau\) が \(1/9\)、\(1/25\)… と短く、すぐに消えてしまう。だから少し時間が経てば、最初の \(\cos\) ひとつだけが残る。
+        補足:はじめは全体が一様に \(T_0\) なので、厳密にはこの \(\cos\) ひとつでは表せない。実際には \(\cos(3\pi x/2L)\)、\(\cos(5\pi x/2L)\)… と、細かく波打つ形を足し合わせる必要がある(フーリエ級数。大学2年ごろに習う)。ただし細かい波ほど \(\tau\) が \(1/9\)、\(1/25\)… と短く、すぐに消えてしまう。だから少し時間が経てば、最初の \(\cos\) ひとつだけが残る。
       </div>
 
       <p>この厳密解を数値で計算して、肉の中の温度分布が時間とともにどう変わるかを描いたのが下の図だ。</p>
@@ -178,14 +178,14 @@
         <div class="caption">厚さ3 cmの肉(5℃)を63℃のお湯に入れたときの、厚さ方向の温度分布(α = 1.4×10⁻⁷ m²/s で計算)。どの時刻でも、63℃の線を超える場所はない。</div>
       </div>
 
-      <h3>Step 5 「何分で仕上がるか」を計算する</h3>
+      <h3>Step 5 何分で仕上がるかを計算する</h3>
       <p>中心(\(x = 0\))では \(\cos 0 = 1\) なので、十分時間が経ったあとの中心温度は、厳密解の第1項から</p>
       $$T_{\text{中心}}(t) \approx T_{\text{env}} - \frac{4}{\pi}\,(T_{\text{env}} - T_0)\,e^{-t/\tau}$$
       <p>となる(\(4/\pi\) はフーリエ級数の係数から出てくる値)。厚さ3 cm の肉なら</p>
       $$\tau = \frac{4\times(0.015)^2}{\pi^2 \times 1.4\times10^{-7}} \approx 650\ \text{s} \approx 11\ \text{分}$$
       <p>5℃の肉の中心が、63℃まであと 0.5℃ のところに届く時間 \(t\) を求めてみよう。\(e^{-t/\tau}\) について解いて両辺の対数をとると、</p>
       $$t = \tau\,\ln\!\left(\frac{4}{\pi}\cdot\frac{63-5}{0.5}\right) = \tau \ln 148 \approx 5.0\,\tau \approx 54\ \text{分}$$
-      <p>ただし、これは中心が63℃に<strong>届くまで</strong>の時間だ。日本の食品衛生法では、食肉製品の加熱殺菌の基準を「中心部を63℃で30分間」(またはそれと同等以上)としている。届いてからさらに30分保つ必要があるので、厚さ3 cmなら合計で1時間半近くかかる。</p>
+      <p>ただし、これは中心が63℃に<strong>届くまで</strong>の時間だ。日本の食品衛生法では、食肉製品の加熱殺菌の基準を、中心部を63℃で30分間加熱すること(またはそれと同等以上)としている。届いてからさらに30分保つ必要があるので、厚さ3 cmなら合計で1時間半近くかかる。</p>
       <p>同じ計算を厚さを変えて行うと、次のようになる。</p>
 
       <div class="table-wrap">
@@ -197,12 +197,12 @@
           <tr><td>5 cm</td><td>約 30 分</td><td>約 2 時間 30 分</td><td>約 3 時間</td></tr>
         </table>
       </div>
-      <p>よく見る「63℃で1時間」というレシピは、この計算では厚さ2 cmくらいまでの肉に当てはまる。厚さが2倍(2 cm → 4 cm)になると、中心が届くまでの時間は4倍(24分 → 96分)になる。Step 3 の見積もりどおりだ。</p>
+      <p>よく見る63℃で1時間というレシピは、この計算では厚さ2 cmくらいまでの肉に当てはまる。厚さが2倍(2 cm → 4 cm)になると、中心が届くまでの時間は4倍(24分 → 96分)になる。Step 3 の見積もりどおりだ。</p>
 
-      <h3>Step 6 なぜ「超えない」と言い切れるのか</h3>
-      <p>最後に、中心温度がお湯の温度を超えないことを、方程式から確かめておく。仮に、肉の内部のどこかに「まわりより熱い山」ができて、そこが \(T_{\text{env}}\) より高くなったとする。山のてっぺんでは温度分布が上に凸なので \(\partial^2 T/\partial x^2 \le 0\)、すると熱伝導方程式から \(\partial T/\partial t \le 0\)、つまり<strong>その場所の温度は上がれない</strong>。</p>
-      <p>内部で新しく熱が生まれない限り(肉の中で発熱は起きない)、内部の温度は「はじめの温度」と「表面の温度」のうち高い方を超えられない。数学では最大値原理と呼ばれる性質だ。低温調理では表面の温度=お湯の温度を仕上がり温度に設定しているので、肉のどこを取っても、その温度を超えることはない。</p>
-      <p>逆にフライパンでは、表面の温度が100℃以上になる。最大値原理が保証するのは「表面の温度を超えない」ことだけなので、中心が目標温度に届くころには、表面付近はとっくに目標を通り過ぎている。焼いた肉の断面で、外側に灰色の「火が入りすぎた帯」ができるのはこのためだ。</p>
+      <h3>Step 6 なぜ超えないと言い切れるのか</h3>
+      <p>最後に、中心温度がお湯の温度を超えないことを、方程式から確かめておく。仮に、肉の内部のどこかにまわりより熱い山ができて、そこが \(T_{\text{env}}\) より高くなったとする。山のてっぺんでは温度分布が上に凸なので \(\partial^2 T/\partial x^2 \le 0\)、すると熱伝導方程式から \(\partial T/\partial t \le 0\)、つまり<strong>その場所の温度は上がれない</strong>。</p>
+      <p>内部で新しく熱が生まれない限り(肉の中で発熱は起きない)、内部の温度は、はじめの温度と表面の温度のうち高い方を超えられない。数学では最大値原理と呼ばれる性質だ。低温調理では表面の温度=お湯の温度を仕上がり温度に設定しているので、肉のどこを取っても、その温度を超えることはない。</p>
+      <p>逆にフライパンでは、表面の温度が100℃以上になる。最大値原理が保証するのは、表面の温度を超えないことだけなので、中心が目標温度に届くころには、表面付近はとっくに目標を通り過ぎている。焼いた肉の断面で、外側に火が入りすぎた灰色の帯ができるのはこのためだ。</p>
 
       <h3>Step 7 モデルの限界</h3>
       <ul>
