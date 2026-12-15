@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>餅の膨らみと気体の法則 — Eatropy</title>
+<meta name="description" content="餅を焼くと、しばらくしてから急に膨らむのはなぜか。中の水が水蒸気になると体積は約1700倍。気体の状態方程式と分圧から最後の数℃で一気に膨らむ理由を導き、一か所だけ膨らむ理由とすぐしぼむ理由も考えます。">
+<link rel="canonical" href="https://eatropy.github.io/Eatropy/posts/mochi-gas-law.html">
+<link rel="alternate" hreflang="ja" href="https://eatropy.github.io/Eatropy/posts/mochi-gas-law.html">
+<link rel="alternate" hreflang="en" href="https://eatropy.github.io/Eatropy/en/posts/mochi-gas-law.html">
+<link rel="alternate" hreflang="x-default" href="https://eatropy.github.io/Eatropy/posts/mochi-gas-law.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eatropy.github.io/Eatropy/posts/mochi-gas-law.html">
+<meta property="og:site_name" content="Eatropy">
+<meta property="og:title" content="餅の膨らみと気体の法則 — Eatropy">
+<meta property="og:description" content="餅を焼くと、しばらくしてから急に膨らむのはなぜか。中の水が水蒸気になると体積は約1700倍。気体の状態方程式と分圧から最後の数℃で一気に膨らむ理由を導き、一か所だけ膨らむ理由とすぐしぼむ理由も考えます。">
+<meta property="og:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="餅の膨らみと気体の法則 — Eatropy">
+<meta name="twitter:description" content="餅を焼くと、しばらくしてから急に膨らむのはなぜか。中の水が水蒸気になると体積は約1700倍。気体の状態方程式と分圧から最後の数℃で一気に膨らむ理由を導き、一か所だけ膨らむ理由とすぐしぼむ理由も考えます。">
+<meta name="twitter:image" content="https://eatropy.github.io/Eatropy/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Shippori+Mincho:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <div class="logo"><a href="../index.html" style="color:inherit">Eatr<em>o</em>py</a></div>
+    </div>
+    <nav class="site-nav" aria-label="サイト内">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#kitchen">Kitchen</a>
+      <a href="../tools.html">Tools</a>
+      <a href="../index.html#latest">Latest</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="lang-switch"><a href="../en/posts/mochi-gas-law.html" lang="en" hreflang="en">EN</a> / <a href="mochi-gas-law.html" lang="ja" hreflang="ja" aria-current="true">JA</a></div>
+  </div>
+</header>
+
+<section class="article-header">
+  <div class="wrap narrow">
+    <div class="meta">Gas Laws · 2026.12.15</div>
+    <h1>餅の膨らみと気体の法則</h1>
+    <p class="subtitle">しばらく何も起きないのに、あるとき急にぷくっと膨らむ。硬い切り餅の中で何が起きているのか。</p>
+  </div>
+</section>
+
+<article class="content">
+  <div class="wrap narrow">
+
+    <p>トースターに切り餅を入れても、はじめの数分は見た目がほとんど変わらない。ところが表面に焼き色がつくころ、どこか一か所が急に膨らみはじめ、あっという間に元の何倍にもなる。皿に取ると、今度はすぐにしぼんでしまう。ゆっくり温めているのに、膨らむのはなぜ急なのだろうか。</p>
+
+    <h2>餅の半分近くは水</h2>
+    <p>膨らませているのは、餅の中の水だ。切り餅は乾いて硬そうに見えるが、重さの44.5%が水分である。1個50 gなら、約22 gの水が入っている。</p>
+    <p>水は水蒸気になると、体積が約1700倍になる。1 gの水(1 mL)が、100℃の水蒸気では約1.7 Lだ。餅の中でほんの少しの水が水蒸気になるだけで、餅を大きく膨らませるのに十分な体積になる。</p>
+
+    <h2>柔らかく伸びる中身と、乾いた表面</h2>
+    <p>水蒸気ができても、逃げてしまえば餅は膨らまない。風船のように、中の気体を閉じ込めて伸びるものが必要だ。</p>
+    <p>もち米のでんぷんは、ほとんどがアミロペクチンという枝分かれの多い分子でできている。つきたての餅では、この分子が水を含んでからみ合い、柔らかくよく伸びる。冷めて時間が経つと、分子の一部が規則正しく並び直して硬くなる。切り餅が硬いのはこの状態だからで、焼いて温度が上がると並びが崩れ、また伸びるようになる。</p>
+    <p>一方、トースターの熱が直接当たる表面は、水分が抜けて乾いた皮になる。中は柔らかくて伸び、外は乾いて水蒸気を通しにくい。この組み合わせができたところに中の水が水蒸気になると、皮の弱いところを押し破るようにして、中身が風船のように飛び出してくる。</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="焼いている餅の断面">
+<path d="M268 160C215 128 232 46 300 46C368 46 385 128 332 160" style="stroke:var(--color-accent);fill:none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="300" cy="100" rx="46" ry="41" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1" opacity="0.75"/>
+<path d="M332 160H436Q450 160 450 174V222Q450 236 436 236H164Q150 236 150 222V174Q150 160 164 160H268" style="stroke:var(--color-ink);fill:none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="186" cy="186" r="5" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="214" cy="211" r="7" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="246" cy="188" r="6" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="280" cy="212" r="5" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="300" cy="178" r="8" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="326" cy="206" r="6" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="360" cy="186" r="7" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="392" cy="212" r="5" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<circle cx="418" cy="187" r="6" style="fill:var(--color-accent-soft);stroke:var(--color-accent)" stroke-width="1"/>
+<line x1="110.0" y1="246.0" x2="490.0" y2="246.0" style="stroke:var(--color-ink-soft)" stroke-width="1.5"/>
+<circle cx="120" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="144" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="168" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="192" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="216" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="240" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="264" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="288" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="312" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="336" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="360" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="384" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="408" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="432" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="456" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<circle cx="480" cy="246" r="2.6" style="fill:var(--color-ink-soft)"/>
+<line x1="180.0" y1="282.0" x2="180.0" y2="260.0" style="stroke:var(--color-ink-soft)" stroke-width="1.2"/>
+<path d="M176 265L180 259L184 265" style="stroke:var(--color-ink-soft);fill:none" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="240.0" y1="282.0" x2="240.0" y2="260.0" style="stroke:var(--color-ink-soft)" stroke-width="1.2"/>
+<path d="M236 265L240 259L244 265" style="stroke:var(--color-ink-soft);fill:none" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="300.0" y1="282.0" x2="300.0" y2="260.0" style="stroke:var(--color-ink-soft)" stroke-width="1.2"/>
+<path d="M296 265L300 259L304 265" style="stroke:var(--color-ink-soft);fill:none" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="360.0" y1="282.0" x2="360.0" y2="260.0" style="stroke:var(--color-ink-soft)" stroke-width="1.2"/>
+<path d="M356 265L360 259L364 265" style="stroke:var(--color-ink-soft);fill:none" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="420.0" y1="282.0" x2="420.0" y2="260.0" style="stroke:var(--color-ink-soft)" stroke-width="1.2"/>
+<path d="M416 265L420 259L424 265" style="stroke:var(--color-ink-soft);fill:none" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300.0" y="105.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink)">水蒸気</text>
+<line x1="363.0" y1="88.0" x2="424.0" y2="66.0" style="stroke:var(--color-ink-soft)" stroke-width="1"/>
+<text x="430.0" y="64.0" font-size="12" text-anchor="start" style="fill:var(--color-ink)">薄く伸びた中身</text>
+<text x="430.0" y="81.0" font-size="12" text-anchor="start" style="fill:var(--color-ink-soft)">はみ出した柔らかい部分</text>
+<line x1="166.0" y1="158.0" x2="136.0" y2="128.0" style="stroke:var(--color-ink-soft)" stroke-width="1"/>
+<text x="130.0" y="108.0" font-size="12" text-anchor="end" style="fill:var(--color-ink)">乾いた皮</text>
+<text x="130.0" y="125.0" font-size="12" text-anchor="end" style="fill:var(--color-ink-soft)">水蒸気を通しにくい</text>
+<line x1="425.0" y1="187.0" x2="478.0" y2="187.0" style="stroke:var(--color-ink-soft)" stroke-width="1"/>
+<text x="484.0" y="191.0" font-size="12" text-anchor="start" style="fill:var(--color-ink)">小さな泡</text>
+<text x="142.0" y="204.0" font-size="12" text-anchor="end" style="fill:var(--color-ink)">柔らかい中身</text>
+<line x1="146.0" y1="200.0" x2="168.0" y2="200.0" style="stroke:var(--color-ink-soft)" stroke-width="1"/>
+<text x="446.0" y="280.0" font-size="12" text-anchor="start" style="fill:var(--color-ink-soft)">ヒーターの熱</text>
+</svg>
+      <div class="caption">焼いているあいだの餅の断面(模式図)。中の小さな泡に水蒸気がたまり、皮の弱いところから膨らみ出す。</div>
+    </div>
+
+    <h2>ゆでた餅や電子レンジの餅との違い</h2>
+    <p>お湯でゆでた餅は、柔らかくはなるが、焼いた餅のようには膨らまない。お湯の中では餅の温度が100℃を超えず、表面も乾かないので、水蒸気をためる皮ができないからだ。</p>
+    <p>電子レンジでは、マイクロ波が中の水を直接温めるので、中から水蒸気が出て膨らむ。しかし表面が乾いて固まらないため形を保てず、平たく広がりやすい。マイクロ波が水を温めるしくみは、<a href="microwave-standing-wave.html">電子レンジの記事</a>に書いた。</p>
+
+    <div class="callout">
+      切り餅に入っている切り込みは、皮の弱いところをあらかじめ作っておく工夫と見ることができる。膨らむ場所が決まるので、思わぬ方向に飛び出して網にくっつくのを防ぎやすい。
+    </div>
+
+    <p>以下では、なぜ最後に急に膨らむのか、なぜ一か所だけが膨らむのか、なぜすぐしぼむのかを、気体の状態方程式と力のつり合いから考える。</p>
+
+    <section class="derivation">
+      <div class="label">Derivation</div>
+      <h2>物理の視点から</h2>
+      <p class="lead">使うのは、気体の状態方程式 \(PV = nRT\)、分圧の考え方、力のつり合い。ほとんどが高校の物理と化学の範囲だ。</p>
+
+      <h3>Step 1 水1 gは、水蒸気で何Lになるか</h3>
+      <p>水のモル質量は18 g/molなので、1 gは \(n = 1/18\) mol。100℃(\(T = 373\) K)、1気圧(\(P = 1.013\times10^5\) Pa)での体積は、状態方程式から</p>
+      $$V = \frac{nRT}{P} = \frac{(1/18)\times8.31\times373}{1.013\times10^{5}} \approx 1.7\times10^{-3}\ \text{m}^3 = 1.7\ \text{L}$$
+      <p>液体の水1 gは約1 mLなので、体積は約1700倍になる。</p>
+
+      <h3>Step 2 必要な水蒸気は、ごくわずか</h3>
+      <p>50 gの切り餅が膨らんで、体積が85 mL増えたとする。必要な水蒸気は</p>
+      $$\frac{85\ \text{mL}}{1700\ \text{mL/g}} = 0.05\ \text{g}$$
+      <p>餅に含まれる水22 gの、わずか0.2%ほどだ(途中で逃げる分は考えていない)。</p>
+      <p>熱の量でも比べてみる。餅の比熱を、水分の割合から約2.6 J/(g·K)と見積もると、20℃から100℃まで温めるのに必要な熱は</p>
+      $$50\times2.6\times80 \approx 1.0\times10^{4}\ \text{J}$$
+      <p>これに対して、0.05 gの水を蒸発させる熱は、蒸発熱2260 J/gをかけて約110 J。温めるのにかかる熱の1%ほどにすぎない。焼き時間のほとんどは餅を温めるために使われ、<strong>熱くなってしまえば、膨らむのに追加の熱はほとんどいらない</strong>。</p>
+
+      <h3>Step 3 なぜ急に膨らむのか:泡の中の分圧</h3>
+      <p>餅の中に、はじめから小さな空気の泡があるとする。泡のまわりは水を含んだ餅なので、泡の中には空気だけでなく水蒸気も入っている。水蒸気の圧力は、その温度での飽和水蒸気圧 \(p(T)\) まで上がる。</p>
+      <p>餅が十分に柔らかく、泡の中の圧力が外の気圧 \(P\) とつり合っているとしよう。空気の圧力と水蒸気の圧力を足したものが \(P\) になるので、</p>
+      $$P_\text{空気} = P - p(T)$$
+      <p>空気は泡の外へ逃げないとすると、空気の物質量 \(n\) は変わらない。空気についての状態方程式は</p>
+      $$\big(P - p(T)\big)\,V = nRT$$
+      <p>温める前(温度 \(T_0\)、体積 \(V_0\))でも同じ式が成り立つ。2つの式で割り算をすると \(nR\) が消えて、</p>
+      $$\boxed{\;\frac{V}{V_0} = \frac{T}{T_0}\cdot\frac{P - p(T_0)}{P - p(T)}\;}$$
+      <p>はじめの \(T/T_0\) は、空気が温まって膨らむ効果(シャルルの法則)だ。20℃から98℃まで温めても1.27倍にしかならない。効くのは、うしろの分数である。水の沸点とは、飽和水蒸気圧 \(p(T)\) が外の気圧 \(P\) に等しくなる温度のことだった。だから100℃に近づくと分母の \(P - p(T)\) が0に近づき、体積は急激に大きくなる。</p>
+
+      <div class="table-wrap">
+        <table class="data">
+          <tr><th>温度</th><th>飽和水蒸気圧</th><th>空気だけの場合</th><th>水蒸気も入る場合</th></tr>
+          <tr><td>20℃</td><td>2.3 kPa</td><td>1 倍</td><td>1 倍</td></tr>
+          <tr><td>60℃</td><td>19.9 kPa</td><td>1.14 倍</td><td>1.4 倍</td></tr>
+          <tr><td>80℃</td><td>47.4 kPa</td><td>1.20 倍</td><td>2.2 倍</td></tr>
+          <tr><td>90℃</td><td>70.2 kPa</td><td>1.24 倍</td><td>3.9 倍</td></tr>
+          <tr><td>95℃</td><td>84.5 kPa</td><td>1.26 倍</td><td>7.4 倍</td></tr>
+          <tr><td>98℃</td><td>94.3 kPa</td><td>1.27 倍</td><td>18 倍</td></tr>
+        </table>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 600 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="泡の体積と温度">
+<line x1="58.0" y1="240.0" x2="575.0" y2="240.0" style="stroke:var(--color-line)" stroke-width="1"/>
+<text x="50.0" y="244.0" font-size="12" text-anchor="end" style="fill:var(--color-ink-soft)">0倍</text>
+<line x1="58.0" y1="187.5" x2="575.0" y2="187.5" style="stroke:var(--color-line)" stroke-width="1"/>
+<text x="50.0" y="191.5" font-size="12" text-anchor="end" style="fill:var(--color-ink-soft)">5倍</text>
+<line x1="58.0" y1="135.0" x2="575.0" y2="135.0" style="stroke:var(--color-line)" stroke-width="1"/>
+<text x="50.0" y="139.0" font-size="12" text-anchor="end" style="fill:var(--color-ink-soft)">10倍</text>
+<line x1="58.0" y1="82.5" x2="575.0" y2="82.5" style="stroke:var(--color-line)" stroke-width="1"/>
+<text x="50.0" y="86.5" font-size="12" text-anchor="end" style="fill:var(--color-ink-soft)">15倍</text>
+<line x1="58.0" y1="30.0" x2="575.0" y2="30.0" style="stroke:var(--color-line)" stroke-width="1"/>
+<text x="50.0" y="34.0" font-size="12" text-anchor="end" style="fill:var(--color-ink-soft)">20倍</text>
+<line x1="58.0" y1="240.0" x2="58.0" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="58.0" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">20</text>
+<line x1="122.6" y1="240.0" x2="122.6" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="122.6" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">30</text>
+<line x1="187.2" y1="240.0" x2="187.2" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="187.2" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">40</text>
+<line x1="251.9" y1="240.0" x2="251.9" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="251.9" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">50</text>
+<line x1="316.5" y1="240.0" x2="316.5" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="316.5" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">60</text>
+<line x1="381.1" y1="240.0" x2="381.1" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="381.1" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">70</text>
+<line x1="445.8" y1="240.0" x2="445.8" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="445.8" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">80</text>
+<line x1="510.4" y1="240.0" x2="510.4" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="510.4" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">90</text>
+<line x1="575.0" y1="240.0" x2="575.0" y2="245.0" style="stroke:var(--color-line)" stroke-width="1.5"/>
+<text x="575.0" y="260.0" font-size="12" text-anchor="middle" style="fill:var(--color-ink-soft)">100</text>
+<text x="575.0" y="278.0" font-size="12" text-anchor="end" style="fill:var(--color-ink-soft)">温度(℃)</text>
+<line x1="575.0" y1="240.0" x2="575.0" y2="30.0" style="stroke:var(--color-ink-soft)" stroke-width="1" stroke-dasharray="2 4"/>
+<path d="M58.0 229.5L575.0 226.6" style="stroke:var(--color-ink);fill:none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58.0 229.5L61.2 229.5L64.5 229.4L67.7 229.4L70.9 229.4L74.2 229.4L77.4 229.3L80.6 229.3L83.8 229.3L87.1 229.3L90.3 229.2L93.5 229.2L96.8 229.2L100.0 229.1L103.2 229.1L106.5 229.1L109.7 229.1L112.9 229.0L116.2 229.0L119.4 229.0L122.6 228.9L125.9 228.9L129.1 228.9L132.3 228.8L135.6 228.8L138.8 228.8L142.0 228.7L145.2 228.7L148.5 228.7L151.7 228.6L154.9 228.6L158.2 228.5L161.4 228.5L164.6 228.5L167.9 228.4L171.1 228.4L174.3 228.4L177.6 228.3L180.8 228.3L184.0 228.2L187.2 228.2L190.5 228.1L193.7 228.1L196.9 228.0L200.2 228.0L203.4 228.0L206.6 227.9L209.9 227.9L213.1 227.8L216.3 227.8L219.6 227.7L222.8 227.7L226.0 227.6L229.3 227.5L232.5 227.5L235.7 227.4L238.9 227.4L242.2 227.3L245.4 227.2L248.6 227.2L251.9 227.1L255.1 227.1L258.3 227.0L261.6 226.9L264.8 226.9L268.0 226.8L271.3 226.7L274.5 226.6L277.7 226.6L281.0 226.5L284.2 226.4L287.4 226.3L290.6 226.2L293.9 226.2L297.1 226.1L300.3 226.0L303.6 225.9L306.8 225.8L310.0 225.7L313.3 225.6L316.5 225.5L319.7 225.4L323.0 225.3L326.2 225.2L329.4 225.0L332.7 224.9L335.9 224.8L339.1 224.7L342.4 224.6L345.6 224.4L348.8 224.3L352.0 224.1L355.3 224.0L358.5 223.8L361.7 223.7L365.0 223.5L368.2 223.4L371.4 223.2L374.7 223.0L377.9 222.8L381.1 222.7L384.4 222.5L387.6 222.3L390.8 222.0L394.1 221.8L397.3 221.6L400.5 221.4L403.7 221.1L407.0 220.9L410.2 220.6L413.4 220.3L416.7 220.0L419.9 219.7L423.1 219.4L426.4 219.1L429.6 218.8L432.8 218.4L436.1 218.0L439.3 217.6L442.5 217.2L445.8 216.8L449.0 216.3L452.2 215.8L455.4 215.3L458.7 214.8L461.9 214.2L465.1 213.6L468.4 213.0L471.6 212.3L474.8 211.6L478.1 210.8L481.3 210.0L484.5 209.1L487.8 208.1L491.0 207.1L494.2 206.0L497.4 204.8L500.7 203.4L503.9 202.0L507.1 200.4L510.4 198.7L510.7 198.5L511.0 198.3L511.3 198.1L511.7 198.0L512.0 197.8L512.3 197.6L512.6 197.4L513.0 197.2L513.3 197.0L513.6 196.8L513.9 196.6L514.3 196.4L514.6 196.2L514.9 196.0L515.2 195.7L515.5 195.5L515.9 195.3L516.2 195.1L516.5 194.9L516.8 194.7L517.2 194.4L517.5 194.2L517.8 194.0L518.1 193.7L518.5 193.5L518.8 193.3L519.1 193.0L519.4 192.8L519.7 192.5L520.1 192.3L520.4 192.0L520.7 191.8L521.0 191.5L521.4 191.2L521.7 191.0L522.0 190.7L522.3 190.4L522.7 190.1L523.0 189.9L523.3 189.6L523.6 189.3L523.9 189.0L524.3 188.7L524.6 188.4L524.9 188.1L525.2 187.8L525.6 187.5L525.9 187.2L526.2 186.9L526.5 186.5L526.9 186.2L527.2 185.9L527.5 185.6L527.8 185.2L528.1 184.9L528.5 184.5L528.8 184.2L529.1 183.8L529.4 183.4L529.8 183.1L530.1 182.7L530.4 182.3L530.7 181.9L531.1 181.5L531.4 181.1L531.7 180.7L532.0 180.3L532.3 179.9L532.7 179.5L533.0 179.1L533.3 178.6L533.6 178.2L534.0 177.7L534.3 177.3L534.6 176.8L534.9 176.3L535.3 175.9L535.6 175.4L535.9 174.9L536.2 174.4L536.5 173.9L536.9 173.3L537.2 172.8L537.5 172.3L537.8 171.7L538.2 171.2L538.5 170.6L538.8 170.0L539.1 169.4L539.5 168.8L539.8 168.2L540.1 167.6L540.4 167.0L540.7 166.3L541.1 165.7L541.4 165.0L541.7 164.3L542.0 163.6L542.4 162.9L542.7 162.2L543.0 161.5L543.3 160.7L543.7 159.9L544.0 159.2L544.3 158.3L544.6 157.5L544.9 156.7L545.3 155.8L545.6 155.0L545.9 154.1L546.2 153.2L546.6 152.2L546.9 151.3L547.2 150.3L547.5 149.3L547.9 148.3L548.2 147.2L548.5 146.2L548.8 145.0L549.1 143.9L549.5 142.8L549.8 141.6L550.1 140.4L550.4 139.1L550.8 137.8L551.1 136.5L551.4 135.2L551.7 133.8L552.1 132.3L552.4 130.9L552.7 129.4L553.0 127.8L553.4 126.2L553.7 124.5L554.0 122.8L554.3 121.1L554.6 119.3L555.0 117.4L555.3 115.5L555.6 113.5L555.9 111.4L556.3 109.3L556.6 107.1L556.9 104.8L557.2 102.4L557.6 99.9L557.9 97.4L558.2 94.7L558.5 92.0L558.8 89.1L559.2 86.1L559.5 83.0L559.8 79.8L560.1 76.4L560.5 72.9L560.8 69.2L561.1 65.3L561.4 61.3L561.8 57.1L562.1 52.6L562.4 47.9L562.7 43.0L563.0 37.8" style="stroke:var(--color-accent);fill:none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="445.8" cy="216.8" r="4" style="fill:var(--color-accent)"/>
+<circle cx="510.4" cy="198.7" r="4" style="fill:var(--color-accent)"/>
+<circle cx="542.7" cy="162.2" r="4" style="fill:var(--color-accent)"/>
+<circle cx="562.1" cy="52.6" r="4" style="fill:var(--color-accent)"/>
+<text x="437.8" y="207.8" font-size="12" text-anchor="end" style="fill:var(--color-ink)">80℃</text>
+<text x="501.4" y="192.7" font-size="12" text-anchor="end" style="fill:var(--color-ink)">90℃</text>
+<text x="532.7" y="160.2" font-size="12" text-anchor="end" style="fill:var(--color-ink)">95℃</text>
+<text x="552.1" y="57.6" font-size="12" text-anchor="end" style="fill:var(--color-ink)">98℃</text>
+<line x1="72.0" y1="44.0" x2="94.0" y2="44.0" style="stroke:var(--color-accent)" stroke-width="3"/>
+<text x="100.0" y="48.0" font-size="12" text-anchor="start" style="fill:var(--color-ink)">空気と水蒸気が入った泡</text>
+<line x1="72.0" y1="66.0" x2="94.0" y2="66.0" style="stroke:var(--color-ink)" stroke-width="1.5"/>
+<text x="100.0" y="70.0" font-size="12" text-anchor="start" style="fill:var(--color-ink)">空気だけの泡</text>
+</svg>
+        <div class="caption">餅の中の泡の体積が、20℃のときの何倍になるか(外の気圧は101.3 kPa)。80℃までは2倍ほどだが、90℃を過ぎると急に大きくなる。</div>
+      </div>
+
+      <p>温度は少しずつ上がっていても、体積は最後の数℃で一気に増える。しばらく何も起きず、急に膨らむように見えるのはこのためだ。</p>
+
+      <h3>Step 4 なぜ一か所だけ膨らむのか:風船と同じ</h3>
+      <p>膨らみはじめた部分を、半径 \(r\)、厚さ \(h\) の薄い球の膜とみなす。球を真ん中で半分に切って考えると、中と外の圧力の差 \(\Delta P\) が半球を押す力は \(\Delta P\times\pi r^2\)。それを、切り口の膜(長さ \(2\pi r\)、厚さ \(h\))が引っぱる力で支えている。膜が単位面積あたりに引っぱる力(応力)を \(\sigma\) とすると、</p>
+      $$\Delta P\,\pi r^2 = \sigma\cdot2\pi r h \quad\Longrightarrow\quad \Delta P = \frac{2\sigma h}{r}$$
+      <p>膜が伸びても、膜そのものの体積 \(4\pi r^2 h\) は変わらないとすると、厚さは \(h \propto 1/r^2\) で薄くなる。応力 \(\sigma\) があまり変わらなければ、</p>
+      $$\Delta P \propto \frac{1}{r^3}$$
+      <p>半径が2倍になると、さらに膨らませるのに必要な圧力の差は \(1/8\) になる。<strong>先に膨らみはじめたところほど、ますます膨らみやすくなる</strong>わけだ。ゴム風船が、はじめは硬いのに途中から楽に膨らむのと似ている。水蒸気はその場所に流れ込み、ほかの場所はあまり膨らまない。</p>
+
+      <h3>Step 5 なぜすぐしぼむのか</h3>
+      <p>Step 3 の式は、冷めるときにもそのまま使える。98℃で18倍だった泡は、90℃まで下がると3.9倍になる。たった8℃下がるだけで、体積は5分の1近くまで減る。水蒸気が水に戻ってしまうからだ。</p>
+      <p>膨らんだ部分は膜が薄いので、皿に取るとすぐに冷める。膜が破れて水蒸気が抜ければ、もっと早くしぼむ。表面がよく焼けて硬くなっていれば、しぼんだあとも皮の形は残りやすい。</p>
+
+      <h3>Step 6 モデルの限界</h3>
+      <ul>
+        <li>Step 3 では、餅が泡を押し返す力を無視した。実際の餅は硬さがあるので、泡の中の圧力は外より少し高くなり、膨らみはじめる温度は計算より高くなる。</li>
+        <li>泡のまわりから水がいつでもすぐに蒸発できるとした。実際には、膨らむのが速いと蒸発が追いつかない。</li>
+        <li>はじめにどのくらいの大きさの泡があるかは、餅のつき方や作り方で変わる。式が教えてくれるのは、体積そのものではなく、何倍になるかだけだ。</li>
+      </ul>
+    </section>
+
+    <h2>はかりで確かめる</h2>
+    <p>焼く前と焼いたあとの餅の重さを量ると、どれだけの水蒸気が外へ逃げたかがわかる。1 g軽くなっていれば、約1.7 Lの水蒸気が出ていったことになる。0.1 g単位で量れるキッチンスケールがあれば十分だ。膨らむ前に取り出したものと、膨らんでから取り出したものを比べてみるのもおもしろい。</p>
+
+    <p>餅を膨らませているのは、含まれる水の1%にも満たない水蒸気だ。100℃が近づくと泡の中の空気が支える圧力が足りなくなり、体積が急に増える。先に膨らんだところはさらに膨らみやすく、冷めれば水蒸気は水に戻る。急に膨らみ、一か所だけが大きくなり、すぐしぼむという餅の動きは、どれも気体の法則と力のつり合いで説明できる。</p>
+
+    <h3>参考</h3>
+    <ul class="refs">
+      <li>文部科学省 <a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=1_01117_7">食品成分データベース</a>(もちの水分量)</li>
+      <li>飽和水蒸気圧は Buck の式(1996年の改訂版)で計算</li>
+      <li>太田尚子ほか, <a href="https://www.jstage.jst.go.jp/article/cookeryscience1968/25/2/25_104/_article/-char/ja">餅のテクスチャーに及ぼすマイクロ波加熱の影響</a>, 調理科学 25(2), 1992</li>
+      <li>N. Nagashima, <a href="https://www.jstage.jst.go.jp/article/jag1972/39/1/39_1_23/_article/-char/ja">Physical Characteristics of Mochi</a>, 澱粉科学 39(1), 1992(保存と加熱による結晶構造の変化)</li>
+    </ul>
+
+    <a class="back-link" href="../index.html">&larr; Home に戻る</a>
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Eatropy</span>
+  </div>
+</footer>
+
+</body>
+</html>
